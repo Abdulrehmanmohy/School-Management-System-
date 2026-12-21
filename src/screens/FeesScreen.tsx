@@ -368,7 +368,7 @@ export function FeesScreen() {
                   <GraduationCap className="w-[18px] h-[18px]" />
                 </div>
                 <div className="flex flex-col">
-                  <span className="font-headline text-title-md text-on-surface">School Management App</span>
+                  <span className="font-headline text-title-md text-on-surface">School Management System</span>
                   <span className="font-body text-body-sm text-on-surface-variant">
                     Official Tuition &amp; Fund Receipt
                   </span>

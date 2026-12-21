@@ -1,4 +1,4 @@
--- School Management App
+-- School Management System
 -- PostgreSQL / Supabase compatible schema with Pakistani seed data (PKR Rs.)
 
 -- 1. Users (RBAC: admin, clerk/reception, teacher)

@@ -1,5 +1,5 @@
 {
-  "name": "School Management App",
+  "name": "School Management System",
   "description": "Unified academic administration portal for student admissions, fees, annual funds, staff payroll, bus routes, notices, and mobile teacher attendance.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]

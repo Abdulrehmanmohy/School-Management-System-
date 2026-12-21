@@ -1,8 +1,8 @@
 <div align="center">
 
-  <img src="./public/icon.svg" alt="School Management App Logo" width="88" height="88" />
+  <img src="./public/icon.svg" alt="School Management System Logo" width="88" height="88" />
 
-  <h1>School Management App</h1>
+  <h1>School Management System</h1>
 
   <p>
     <strong>A modern, responsive, PWA-ready School Management System built with React, TypeScript, Tailwind CSS, Express, Drizzle ORM, and PostgreSQL (Cloud SQL &amp; Supabase compatible) — with instant <code>localStorage</code> fallback.</strong>
@@ -22,7 +22,7 @@
 
 ## Overview
 
-**School Management App** streamlines daily academic and front-office operations for Pakistani schools (**PKR `Rs.`**). It includes role-based access control (**Admin / Principal**, **Reception / Clerk**, and **Teacher**), printable fee receipts, 1-click WhatsApp parent and driver communication, staff payroll tracking, transport management, notice boards, and a mobile-first attendance tracker.
+**School Management System** streamlines daily academic and front-office operations for Pakistani schools (**PKR `Rs.`**). It includes role-based access control (**Admin / Principal**, **Reception / Clerk**, and **Teacher**), printable fee receipts, 1-click WhatsApp parent and driver communication, staff payroll tracking, transport management, notice boards, and a mobile-first attendance tracker.
 
 It runs immediately out of the box with **3 quick demo login buttons** backed by `localStorage`, and seamlessly syncs to **PostgreSQL (Cloud SQL)** when authenticated with Google Sign-In. A standalone Supabase-compatible [`schema.sql`](./schema.sql) is also included for quick SQL Editor setup.
 

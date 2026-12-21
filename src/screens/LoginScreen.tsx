@@ -70,7 +70,7 @@ export function LoginScreen() {
           </div>
 
           <div className="pt-gutter-md border-t border-on-primary/20 flex items-center justify-between gap-gutter-sm">
-            <span className="font-label text-label-md text-on-primary/80">School Management App</span>
+            <span className="font-label text-label-md text-on-primary/80">School Management System</span>
             <span className="font-mono text-mono-sm text-on-primary/90 tabular-nums">2026–2027</span>
           </div>
         </section>
