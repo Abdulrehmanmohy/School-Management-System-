@@ -1,0 +1,533 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin / Principal Dashboard — School Management System</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="5bb19e05a7ba7f19===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-royal-blue': '#1E3A8A',
+        'soft-canvas': '#F4F7FB',
+        'primary': '#1E3A8A',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#05297A',
+        'primary-container': '#DCE1FF',
+        'on-primary-container': '#00164E',
+        'primary-tint': '#EFF0FF',
+        'secondary': '#3D4565',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DCE1FF',
+        'on-secondary-container': '#111A37',
+        'background': '#F4F7FB',
+        'on-background': '#181C1F',
+        'surface': '#FFFFFF',
+        'on-surface': '#181C1F',
+        'surface-container-low': '#F4F7FB',
+        'surface-container': '#EEF1F5',
+        'surface-container-high': '#E0E3E7',
+        'on-surface-variant': '#43474B',
+        'outline': '#74777B',
+        'outline-variant': '#E0E3E7',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'paid-badge': '#10B981',
+        'on-paid-badge': '#022C22',
+        'due-badge': '#EF4444',
+        'on-due-badge': '#3C0909',
+        'holiday-amber': '#F59E0B',
+        'on-holiday-amber': '#451A03',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'card': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-screen w-full flex flex-col lg:flex-row">
+    <!-- Left Royal Blue Sidebar Navigation -->
+    <aside class="w-full lg:w-[264px] lg:min-h-screen shrink-0 bg-deep-royal-blue text-on-primary flex flex-col justify-between p-gutter-lg gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand Header -->
+        <div class="flex items-center gap-gutter-md px-gutter-xs">
+          <div class="w-10 h-10 rounded-md bg-surface/15 border border-on-primary/25 flex items-center justify-center shrink-0" aria-hidden="true">
+            <span class="material-symbols-outlined text-[22px] text-on-primary">school</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-primary leading-tight">
+              School Management
+            </span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary/75">
+              Admin Portal
+            </span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Main navigation" class="flex flex-col gap-gutter-xs">
+          <a href="#dashboard" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-2.5 rounded-md bg-surface/15 text-on-primary border border-on-primary/20 font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+
+          <a href="#students" class="flex items-center gap-gutter-md px-gutter-md py-2.5 rounded-md text-on-primary/80 hover:bg-surface/10 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span>
+            <span data-design-text-token="label-lg">Students</span>
+          </a>
+
+          <a href="#fees" class="flex items-center gap-gutter-md px-gutter-md py-2.5 rounded-md text-on-primary/80 hover:bg-surface/10 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">payments</span>
+            <span data-design-text-token="label-lg">Fee &amp; Annual Fund</span>
+          </a>
+
+          <a href="#staff" class="flex items-center gap-gutter-md px-gutter-md py-2.5 rounded-md text-on-primary/80 hover:bg-surface/10 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">badge</span>
+            <span data-design-text-token="label-lg">Staff &amp; Salaries</span>
+          </a>
+
+          <a href="#transport" class="flex items-center gap-gutter-md px-gutter-md py-2.5 rounded-md text-on-primary/80 hover:bg-surface/10 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">directions_bus</span>
+            <span data-design-text-token="label-lg">Transport &amp; Routes</span>
+          </a>
+
+          <a href="#notices" class="flex items-center gap-gutter-md px-gutter-md py-2.5 rounded-md text-on-primary/80 hover:bg-surface/10 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">campaign</span>
+            <span data-design-text-token="label-lg">Notices &amp; Events</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Signed-in Principal Footer -->
+      <div class="pt-gutter-md border-t border-on-primary/20 flex items-center gap-gutter-md px-gutter-xs">
+        <div class="w-9 h-9 rounded-full bg-surface/15 border border-on-primary/25 flex items-center justify-center shrink-0">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary">TM</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary">
+            Dr. Tariq Mehmood
+          </span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary/75">
+            Principal
+          </span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Shell -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Bar -->
+      <header class="w-full bg-surface border-b border-outline-variant/80 px-gutter-lg lg:px-gutter-xl py-gutter-md flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-md">
+        <!-- Global Search Bar -->
+        <div class="relative w-full md:max-w-md flex items-center">
+          <span aria-hidden="true" class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-3.5 pointer-events-none">search</span>
+          <input type="search" aria-label="Search student by name, roll no, or class" placeholder="Search student by name, roll no, or class..." class="w-full pl-10 pr-4 py-2.5 rounded-md border border-outline-variant bg-surface-container-low text-on-surface font-body text-body-md placeholder:text-on-surface-variant/70 focus:bg-surface focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none transition-colors duration-state-change ease-state-change">
+        </div>
+
+        <!-- Date & Admin Badge -->
+        <div class="flex items-center flex-wrap gap-gutter-md">
+          <div class="inline-flex items-center gap-gutter-sm px-3 py-1.5 rounded-md bg-surface-container text-on-surface-variant">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">calendar_today</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">
+              Mon, Dec 21, 2026
+            </span>
+          </div>
+
+          <div class="inline-flex items-center gap-gutter-xs px-3.5 py-1.5 rounded-full bg-primary-tint text-on-primary-container border border-primary-container">
+            <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">admin_panel_settings</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary-container">
+              Admin / Principal
+            </span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Dashboard Body -->
+      <main class="flex-1 p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg max-w-[1360px] w-full mx-auto">
+        <!-- Page Heading & Quick Action Pill Buttons -->
+        <section class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">
+              Principal Overview
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Academic Year 2026–2027 · December Collection &amp; Payroll Summary
+            </p>
+          </div>
+
+          <!-- Quick Action Pill Buttons -->
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <!-- COMPONENT: button-with-icon -->
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg shadow-sm hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
+              <span data-design-text-token="label-lg">+ New Admission</span>
+            </button>
+
+            <button type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-full bg-surface text-primary border border-outline-variant hover:border-primary hover:bg-primary-tint font-label text-label-lg shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">payments</span>
+              <span data-design-text-token="label-lg">Collect Fee</span>
+            </button>
+
+            <button type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-full bg-surface text-on-surface border border-outline-variant hover:border-primary hover:bg-surface-container font-label text-label-lg shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px] text-warning" aria-hidden="true">warning</span>
+              <span data-design-text-token="label-lg">View Defaulters</span>
+            </button>
+
+            <button type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-full bg-surface text-on-surface border border-outline-variant hover:border-primary hover:bg-surface-container font-label text-label-lg shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">post_add</span>
+              <span data-design-text-token="label-lg">Add Notice</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Top Row: 4 Elevated KPI Cards -->
+        <section aria-label="Key performance indicators" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-stretch">
+          <!-- KPI 1: Total Strength -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-card bg-surface text-on-surface p-gutter-lg shadow-[0_4px_12px_-2px_rgba(30,58,138,0.06),0_20px_44px_-12px_rgba(24,28,31,0.08)] border border-outline-variant/60 flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">
+                Total Strength
+              </span>
+              <div class="w-10 h-10 rounded-md bg-primary-tint text-primary flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[20px]">groups</span>
+              </div>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">
+                420 Students
+              </span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Grades 1–10 · 14 Active Sections
+              </span>
+            </div>
+          </article>
+
+          <!-- KPI 2: Monthly Invoice vs Collected -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-card bg-surface text-on-surface p-gutter-lg shadow-[0_4px_12px_-2px_rgba(30,58,138,0.06),0_20px_44px_-12px_rgba(24,28,31,0.08)] border border-outline-variant/60 flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">
+                Monthly Invoice vs Collected
+              </span>
+              <div class="w-10 h-10 rounded-md bg-primary-tint text-primary flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+              </div>
+            </div>
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-baseline justify-between gap-gutter-xs flex-wrap">
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">
+                  Rs. 710,000
+                </span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">
+                  / Rs. 840,000
+                </span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden" aria-label="84.5% collected">
+                <div class="h-2 rounded-full bg-primary w-[84.5%]"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- KPI 3: Pending Annual Fund -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-card bg-surface text-on-surface p-gutter-lg shadow-[0_4px_12px_-2px_rgba(30,58,138,0.06),0_20px_44px_-12px_rgba(24,28,31,0.08)] border border-outline-variant/60 flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">
+                Pending Annual Fund
+              </span>
+              <div class="w-10 h-10 rounded-md bg-warning-container text-on-warning-container flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[20px]">receipt_long</span>
+              </div>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">
+                Rs. 145,000 due
+              </span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-warning-container">
+                38 student accounts outstanding
+              </span>
+            </div>
+          </article>
+
+          <!-- KPI 4: Staff Salaries Paid/Pending -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-card bg-surface text-on-surface p-gutter-lg shadow-[0_4px_12px_-2px_rgba(30,58,138,0.06),0_20px_44px_-12px_rgba(24,28,31,0.08)] border border-outline-variant/60 flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">
+                Staff Salaries Paid/Pending
+              </span>
+              <div class="w-10 h-10 rounded-md bg-success-container text-on-success-container flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[20px]">payments</span>
+              </div>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">
+                18 Paid / 4 Pending
+              </span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                December 2026 payroll cycle
+              </span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Middle Section: Bar Chart + Recent Fee Payments Feed -->
+        <section class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-stretch">
+          <!-- Monthly Fee Collection Bar Chart -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="xl:col-span-7 h-full rounded-card bg-surface text-on-surface p-gutter-lg shadow-[0_4px_12px_-2px_rgba(30,58,138,0.06),0_20px_44px_-12px_rgba(24,28,31,0.08)] border border-outline-variant/60 flex flex-col justify-between gap-gutter-lg">
+            <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">
+                  Monthly Fee Collection
+                </h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+                  Collected vs. invoiced tuition (last 6 months, PKR)
+                </p>
+              </div>
+
+              <!-- Legend -->
+              <div class="flex items-center gap-gutter-md">
+                <div class="inline-flex items-center gap-gutter-xs">
+                  <span class="w-3 h-3 rounded-sm bg-primary" aria-hidden="true"></span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Collected</span>
+                </div>
+                <div class="inline-flex items-center gap-gutter-xs">
+                  <span class="w-3 h-3 rounded-sm bg-primary-container" aria-hidden="true"></span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Invoiced</span>
+                </div>
+              </div>
+            </header>
+
+            <!-- Bar Chart Plot -->
+            <div class="flex flex-col gap-gutter-sm pt-gutter-sm">
+              <div class="grid grid-cols-6 gap-gutter-sm sm:gap-gutter-md items-end h-[220px] px-gutter-xs border-b border-outline-variant pb-gutter-sm">
+                <!-- Jul -->
+                <div class="flex flex-col items-center justify-end gap-gutter-xs h-full">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">760k</span>
+                  <div class="w-full max-w-[44px] h-[160px] flex items-end gap-1 justify-center">
+                    <div class="w-4 rounded-t-sm bg-primary-container h-[90%]" title="Invoiced: Rs. 810,000"></div>
+                    <div class="w-4 rounded-t-sm bg-primary h-[84%]" title="Collected: Rs. 760,000"></div>
+                  </div>
+                </div>
+
+                <!-- Aug -->
+                <div class="flex flex-col items-center justify-end gap-gutter-xs h-full">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">795k</span>
+                  <div class="w-full max-w-[44px] h-[160px] flex items-end gap-1 justify-center">
+                    <div class="w-4 rounded-t-sm bg-primary-container h-[92%]" title="Invoiced: Rs. 825,000"></div>
+                    <div class="w-4 rounded-t-sm bg-primary h-[88%]" title="Collected: Rs. 795,000"></div>
+                  </div>
+                </div>
+
+                <!-- Sep -->
+                <div class="flex flex-col items-center justify-end gap-gutter-xs h-full">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">810k</span>
+                  <div class="w-full max-w-[44px] h-[160px] flex items-end gap-1 justify-center">
+                    <div class="w-4 rounded-t-sm bg-primary-container h-[94%]" title="Invoiced: Rs. 835,000"></div>
+                    <div class="w-4 rounded-t-sm bg-primary h-[90%]" title="Collected: Rs. 810,000"></div>
+                  </div>
+                </div>
+
+                <!-- Oct -->
+                <div class="flex flex-col items-center justify-end gap-gutter-xs h-full">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">740k</span>
+                  <div class="w-full max-w-[44px] h-[160px] flex items-end gap-1 justify-center">
+                    <div class="w-4 rounded-t-sm bg-primary-container h-[92%]" title="Invoiced: Rs. 820,000"></div>
+                    <div class="w-4 rounded-t-sm bg-primary h-[82%]" title="Collected: Rs. 740,000"></div>
+                  </div>
+                </div>
+
+                <!-- Nov -->
+                <div class="flex flex-col items-center justify-end gap-gutter-xs h-full">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">805k</span>
+                  <div class="w-full max-w-[44px] h-[160px] flex items-end gap-1 justify-center">
+                    <div class="w-4 rounded-t-sm bg-primary-container h-[95%]" title="Invoiced: Rs. 840,000"></div>
+                    <div class="w-4 rounded-t-sm bg-primary h-[91%]" title="Collected: Rs. 805,000"></div>
+                  </div>
+                </div>
+
+                <!-- Dec -->
+                <div class="flex flex-col items-center justify-end gap-gutter-xs h-full">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-primary tabular-nums">710k</span>
+                  <div class="w-full max-w-[44px] h-[160px] flex items-end gap-1 justify-center">
+                    <div class="w-4 rounded-t-sm bg-primary-container h-[95%]" title="Invoiced: Rs. 840,000"></div>
+                    <div class="w-4 rounded-t-sm bg-primary h-[80%]" title="Collected: Rs. 710,000"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- X-Axis Labels -->
+              <div class="grid grid-cols-6 gap-gutter-sm sm:gap-gutter-md px-gutter-xs text-center">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Jul</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Aug</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Sep</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Oct</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Nov</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Dec</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Compact Recent Fee Payments Feed -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="xl:col-span-5 h-full rounded-card bg-surface text-on-surface p-gutter-lg shadow-[0_4px_12px_-2px_rgba(30,58,138,0.06),0_20px_44px_-12px_rgba(24,28,31,0.08)] border border-outline-variant/60 flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">
+                  Recent Fee Payments
+                </h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                  Latest student ledger activity
+                </p>
+              </div>
+              <a href="#fees" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-primary hover:text-primary-hover transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">View all</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </header>
+
+            <ul class="flex flex-col divide-y divide-outline-variant/70">
+              <li class="py-3 first:pt-0 last:pb-0 flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Ayesha Khan</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Class 8-A · #2026-0412</span>
+                </div>
+                <div class="flex items-center gap-gutter-sm shrink-0">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">Rs. 18,500</span>
+                  <span data-design-text-token="label-md" class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">Paid</span>
+                </div>
+              </li>
+
+              <li class="py-3 first:pt-0 last:pb-0 flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Hamza Raza</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Class 10-B · #2026-0189</span>
+                </div>
+                <div class="flex items-center gap-gutter-sm shrink-0">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">Rs. 22,000</span>
+                  <span data-design-text-token="label-md" class="px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md">Pending</span>
+                </div>
+              </li>
+
+              <li class="py-3 first:pt-0 last:pb-0 flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Zara Siddiqui</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Class 5-C · #2026-0524</span>
+                </div>
+                <div class="flex items-center gap-gutter-sm shrink-0">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">Rs. 15,000</span>
+                  <span data-design-text-token="label-md" class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">Paid</span>
+                </div>
+              </li>
+
+              <li class="py-3 first:pt-0 last:pb-0 flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Bilal Ahmed</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Class 9-A · #2026-0305</span>
+                </div>
+                <div class="flex items-center gap-gutter-sm shrink-0">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">Rs. 19,500</span>
+                  <span data-design-text-token="label-md" class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">Paid</span>
+                </div>
+              </li>
+
+              <li class="py-3 first:pt-0 last:pb-0 flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Fatima Noor</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Class 6-B · #2026-0478</span>
+                </div>
+                <div class="flex items-center gap-gutter-sm shrink-0">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">Rs. 16,500</span>
+                  <span data-design-text-token="label-md" class="px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md">Pending</span>
+                </div>
+              </li>
+            </ul>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+
+</body></html>

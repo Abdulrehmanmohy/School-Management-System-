@@ -1,0 +1,533 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transport &amp; Bus Routes — School Management System</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="5bb19e05a7ba7f19===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-royal-blue': '#1E3A8A',
+        'soft-canvas': '#F4F7FB',
+        'primary': '#1E3A8A',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#05297A',
+        'primary-container': '#DCE1FF',
+        'on-primary-container': '#00164E',
+        'primary-tint': '#EFF0FF',
+        'secondary': '#3D4565',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DCE1FF',
+        'on-secondary-container': '#111A37',
+        'background': '#F4F7FB',
+        'on-background': '#181C1F',
+        'surface': '#FFFFFF',
+        'on-surface': '#181C1F',
+        'surface-container-low': '#F4F7FB',
+        'surface-container': '#EEF1F5',
+        'surface-container-high': '#E0E3E7',
+        'on-surface-variant': '#43474B',
+        'outline': '#74777B',
+        'outline-variant': '#E0E3E7',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'paid-badge': '#10B981',
+        'on-paid-badge': '#022C22',
+        'due-badge': '#EF4444',
+        'on-due-badge': '#3C0909',
+        'holiday-amber': '#F59E0B',
+        'on-holiday-amber': '#451A03',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'card': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-screen w-full flex flex-col lg:flex-row">
+    <!-- Left Royal Blue Sidebar Navigation (copied verbatim, active item = Transport & Routes) -->
+    <aside class="w-full lg:w-[264px] lg:min-h-screen shrink-0 bg-deep-royal-blue text-on-primary flex flex-col justify-between p-gutter-lg gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand Header -->
+        <div class="flex items-center gap-gutter-md px-gutter-xs">
+          <div class="w-10 h-10 rounded-md bg-surface/15 border border-on-primary/25 flex items-center justify-center shrink-0" aria-hidden="true">
+            <span class="material-symbols-outlined text-[22px] text-on-primary">school</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-primary leading-tight">
+              School Management
+            </span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary/75">
+              Admin Portal
+            </span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Main navigation" class="flex flex-col gap-gutter-xs">
+          <a href="../dashboard/AdminDashboard.html" class="flex items-center gap-gutter-md px-gutter-md py-2.5 rounded-md text-on-primary/80 hover:bg-surface/10 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+
+          <a href="../students/StudentsAdmissions.html" class="flex items-center gap-gutter-md px-gutter-md py-2.5 rounded-md text-on-primary/80 hover:bg-surface/10 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span>
+            <span data-design-text-token="label-lg">Students</span>
+          </a>
+
+          <a href="../fees/FeeTracker.html" class="flex items-center gap-gutter-md px-gutter-md py-2.5 rounded-md text-on-primary/80 hover:bg-surface/10 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">payments</span>
+            <span data-design-text-token="label-lg">Fee &amp; Annual Fund</span>
+          </a>
+
+          <a href="../staff/StaffSalaries.html" class="flex items-center gap-gutter-md px-gutter-md py-2.5 rounded-md text-on-primary/80 hover:bg-surface/10 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">badge</span>
+            <span data-design-text-token="label-lg">Staff &amp; Salaries</span>
+          </a>
+
+          <a href="#transport" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-2.5 rounded-md bg-surface/15 text-on-primary border border-on-primary/20 font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">directions_bus</span>
+            <span data-design-text-token="label-lg">Transport &amp; Routes</span>
+          </a>
+
+          <a href="#notices" class="flex items-center gap-gutter-md px-gutter-md py-2.5 rounded-md text-on-primary/80 hover:bg-surface/10 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">campaign</span>
+            <span data-design-text-token="label-lg">Notices &amp; Events</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Signed-in Principal Footer -->
+      <div class="pt-gutter-md border-t border-on-primary/20 flex items-center gap-gutter-md px-gutter-xs">
+        <div class="w-9 h-9 rounded-full bg-surface/15 border border-on-primary/25 flex items-center justify-center shrink-0">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary">TM</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary">
+            Dr. Tariq Mehmood
+          </span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary/75">
+            Principal
+          </span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Shell -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Bar (copied verbatim) -->
+      <header class="w-full bg-surface border-b border-outline-variant/80 px-gutter-lg lg:px-gutter-xl py-gutter-md flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-md">
+        <!-- Global Search Bar -->
+        <div class="relative w-full md:max-w-md flex items-center">
+          <span aria-hidden="true" class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-3.5 pointer-events-none">search</span>
+          <input type="search" aria-label="Search student by name, roll no, or class" placeholder="Search student by name, roll no, or class..." class="w-full pl-10 pr-4 py-2.5 rounded-md border border-outline-variant bg-surface-container-low text-on-surface font-body text-body-md placeholder:text-on-surface-variant/70 focus:bg-surface focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none transition-colors duration-state-change ease-state-change">
+        </div>
+
+        <!-- Date & Admin Badge -->
+        <div class="flex items-center flex-wrap gap-gutter-md">
+          <div class="inline-flex items-center gap-gutter-sm px-3 py-1.5 rounded-md bg-surface-container text-on-surface-variant">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">calendar_today</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">
+              Mon, Dec 21, 2026
+            </span>
+          </div>
+
+          <div class="inline-flex items-center gap-gutter-xs px-3.5 py-1.5 rounded-full bg-primary-tint text-on-primary-container border border-primary-container">
+            <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">admin_panel_settings</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary-container">
+              Admin / Principal
+            </span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main class="flex-1 p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg max-w-[1440px] w-full mx-auto">
+        <!-- Header with "Transport & Bus Routes" and "+ Add Route" Button -->
+        <section class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">
+              Transport &amp; Bus Routes
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              6 active school vehicles · 114 students assigned across city routes
+            </p>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm flex-wrap">
+            <div id="route-toast" hidden role="status" class="px-gutter-md py-2 rounded-full bg-primary-tint text-on-primary-container border border-primary-container inline-flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">check_circle</span>
+              <span id="route-toast-text" data-design-text-token="label-md" class="font-label text-label-md text-on-primary-container"></span>
+            </div>
+
+            <!-- COMPONENT: button-with-icon -->
+            <button id="add-route-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-primary text-on-primary font-label text-label-lg shadow-sm hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:scale-[0.99] transition-colors duration-state-change ease-state-change shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_road</span>
+              <span data-design-text-token="label-lg">+ Add Route</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Grid of Elevated 3D-Style Route Cards (3 per row on desktop) -->
+        <section aria-label="Bus routes" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Route Card 1 -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-card bg-surface text-on-surface p-gutter-lg shadow-[0_6px_16px_-4px_rgba(30,58,138,0.10),0_24px_48px_-12px_rgba(24,28,31,0.10)] border border-outline-variant/70 flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-md" class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-primary-tint text-on-primary-container border border-primary-container font-label text-label-md">
+                  <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">directions_bus</span>
+                  Van #01 - Hiace
+                </span>
+                <span data-design-text-token="label-md" class="inline-flex items-center px-2.5 py-1 rounded-full bg-surface-container text-on-surface font-label text-label-md tabular-nums">
+                  18 Students
+                </span>
+              </div>
+
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">
+                Bahria Town → Main Campus
+              </h2>
+
+              <div class="p-3 rounded-lg bg-surface-container-low border border-outline-variant/70 flex items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col min-w-0">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Muhammad Imran</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">0300-4412890</span>
+                </div>
+                <div class="flex items-center gap-gutter-xs shrink-0">
+                  <button type="button" data-action="Calling Muhammad Imran (0300-4412890)" aria-label="Call driver Muhammad Imran" class="route-action-btn inline-flex items-center justify-center w-9 h-9 rounded-md bg-primary-tint text-primary hover:bg-primary-container transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+                  </button>
+                  <button type="button" data-action="Opening WhatsApp chat with Muhammad Imran" aria-label="WhatsApp driver Muhammad Imran" class="route-action-btn inline-flex items-center justify-center w-9 h-9 rounded-md bg-paid-badge text-on-paid-badge hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <footer class="pt-gutter-sm border-t border-outline-variant/70 flex items-center justify-between">
+              <a href="#route-1" data-action="Viewing 18 students on Van #01 - Hiace" class="route-action-btn inline-flex items-center gap-gutter-xs font-label text-label-md text-primary hover:text-primary-hover transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">View Route Students</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Route Card 2 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-card bg-surface text-on-surface p-gutter-lg shadow-[0_6px_16px_-4px_rgba(30,58,138,0.10),0_24px_48px_-12px_rgba(24,28,31,0.10)] border border-outline-variant/70 flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-md" class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-primary-tint text-on-primary-container border border-primary-container font-label text-label-md">
+                  <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">directions_bus</span>
+                  Van #02 - Coaster
+                </span>
+                <span data-design-text-token="label-md" class="inline-flex items-center px-2.5 py-1 rounded-full bg-surface-container text-on-surface font-label text-label-md tabular-nums">
+                  24 Students
+                </span>
+              </div>
+
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">
+                DHA Phase 1–4 → Main Campus
+              </h2>
+
+              <div class="p-3 rounded-lg bg-surface-container-low border border-outline-variant/70 flex items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col min-w-0">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Rashid Mehmood</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">0321-7789234</span>
+                </div>
+                <div class="flex items-center gap-gutter-xs shrink-0">
+                  <button type="button" data-action="Calling Rashid Mehmood (0321-7789234)" aria-label="Call driver Rashid Mehmood" class="route-action-btn inline-flex items-center justify-center w-9 h-9 rounded-md bg-primary-tint text-primary hover:bg-primary-container transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+                  </button>
+                  <button type="button" data-action="Opening WhatsApp chat with Rashid Mehmood" aria-label="WhatsApp driver Rashid Mehmood" class="route-action-btn inline-flex items-center justify-center w-9 h-9 rounded-md bg-paid-badge text-on-paid-badge hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <footer class="pt-gutter-sm border-t border-outline-variant/70 flex items-center justify-between">
+              <a href="#route-2" data-action="Viewing 24 students on Van #02 - Coaster" class="route-action-btn inline-flex items-center gap-gutter-xs font-label text-label-md text-primary hover:text-primary-hover transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">View Route Students</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Route Card 3 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-card bg-surface text-on-surface p-gutter-lg shadow-[0_6px_16px_-4px_rgba(30,58,138,0.10),0_24px_48px_-12px_rgba(24,28,31,0.10)] border border-outline-variant/70 flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-md" class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-primary-tint text-on-primary-container border border-primary-container font-label text-label-md">
+                  <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">directions_bus</span>
+                  Van #03 - Hiace
+                </span>
+                <span data-design-text-token="label-md" class="inline-flex items-center px-2.5 py-1 rounded-full bg-surface-container text-on-surface font-label text-label-md tabular-nums">
+                  16 Students
+                </span>
+              </div>
+
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">
+                Model Town &amp; Gulberg → Main Campus
+              </h2>
+
+              <div class="p-3 rounded-lg bg-surface-container-low border border-outline-variant/70 flex items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col min-w-0">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Tariq Aziz</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">0333-5120987</span>
+                </div>
+                <div class="flex items-center gap-gutter-xs shrink-0">
+                  <button type="button" data-action="Calling Tariq Aziz (0333-5120987)" aria-label="Call driver Tariq Aziz" class="route-action-btn inline-flex items-center justify-center w-9 h-9 rounded-md bg-primary-tint text-primary hover:bg-primary-container transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+                  </button>
+                  <button type="button" data-action="Opening WhatsApp chat with Tariq Aziz" aria-label="WhatsApp driver Tariq Aziz" class="route-action-btn inline-flex items-center justify-center w-9 h-9 rounded-md bg-paid-badge text-on-paid-badge hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <footer class="pt-gutter-sm border-t border-outline-variant/70 flex items-center justify-between">
+              <a href="#route-3" data-action="Viewing 16 students on Van #03 - Hiace" class="route-action-btn inline-flex items-center gap-gutter-xs font-label text-label-md text-primary hover:text-primary-hover transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">View Route Students</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Route Card 4 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-card bg-surface text-on-surface p-gutter-lg shadow-[0_6px_16px_-4px_rgba(30,58,138,0.10),0_24px_48px_-12px_rgba(24,28,31,0.10)] border border-outline-variant/70 flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-md" class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-primary-tint text-on-primary-container border border-primary-container font-label text-label-md">
+                  <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">directions_bus</span>
+                  Bus #04 - Coaster
+                </span>
+                <span data-design-text-token="label-md" class="inline-flex items-center px-2.5 py-1 rounded-full bg-surface-container text-on-surface font-label text-label-md tabular-nums">
+                  26 Students
+                </span>
+              </div>
+
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">
+                Johar Town &amp; Wapda Town → Main Campus
+              </h2>
+
+              <div class="p-3 rounded-lg bg-surface-container-low border border-outline-variant/70 flex items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col min-w-0">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Khalid Pervez</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">0345-6634120</span>
+                </div>
+                <div class="flex items-center gap-gutter-xs shrink-0">
+                  <button type="button" data-action="Calling Khalid Pervez (0345-6634120)" aria-label="Call driver Khalid Pervez" class="route-action-btn inline-flex items-center justify-center w-9 h-9 rounded-md bg-primary-tint text-primary hover:bg-primary-container transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+                  </button>
+                  <button type="button" data-action="Opening WhatsApp chat with Khalid Pervez" aria-label="WhatsApp driver Khalid Pervez" class="route-action-btn inline-flex items-center justify-center w-9 h-9 rounded-md bg-paid-badge text-on-paid-badge hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <footer class="pt-gutter-sm border-t border-outline-variant/70 flex items-center justify-between">
+              <a href="#route-4" data-action="Viewing 26 students on Bus #04 - Coaster" class="route-action-btn inline-flex items-center gap-gutter-xs font-label text-label-md text-primary hover:text-primary-hover transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">View Route Students</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Route Card 5 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-card bg-surface text-on-surface p-gutter-lg shadow-[0_6px_16px_-4px_rgba(30,58,138,0.10),0_24px_48px_-12px_rgba(24,28,31,0.10)] border border-outline-variant/70 flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-md" class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-primary-tint text-on-primary-container border border-primary-container font-label text-label-md">
+                  <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">directions_bus</span>
+                  Van #05 - Bolan
+                </span>
+                <span data-design-text-token="label-md" class="inline-flex items-center px-2.5 py-1 rounded-full bg-surface-container text-on-surface font-label text-label-md tabular-nums">
+                  12 Students
+                </span>
+              </div>
+
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">
+                Cantt &amp; Cavalry Ground → Main Campus
+              </h2>
+
+              <div class="p-3 rounded-lg bg-surface-container-low border border-outline-variant/70 flex items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col min-w-0">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Naveed Akhtar</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">0301-8890412</span>
+                </div>
+                <div class="flex items-center gap-gutter-xs shrink-0">
+                  <button type="button" data-action="Calling Naveed Akhtar (0301-8890412)" aria-label="Call driver Naveed Akhtar" class="route-action-btn inline-flex items-center justify-center w-9 h-9 rounded-md bg-primary-tint text-primary hover:bg-primary-container transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+                  </button>
+                  <button type="button" data-action="Opening WhatsApp chat with Naveed Akhtar" aria-label="WhatsApp driver Naveed Akhtar" class="route-action-btn inline-flex items-center justify-center w-9 h-9 rounded-md bg-paid-badge text-on-paid-badge hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <footer class="pt-gutter-sm border-t border-outline-variant/70 flex items-center justify-between">
+              <a href="#route-5" data-action="Viewing 12 students on Van #05 - Bolan" class="route-action-btn inline-flex items-center gap-gutter-xs font-label text-label-md text-primary hover:text-primary-hover transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">View Route Students</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Route Card 6 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-card bg-surface text-on-surface p-gutter-lg shadow-[0_6px_16px_-4px_rgba(30,58,138,0.10),0_24px_48px_-12px_rgba(24,28,31,0.10)] border border-outline-variant/70 flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-md" class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-primary-tint text-on-primary-container border border-primary-container font-label text-label-md">
+                  <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">directions_bus</span>
+                  Van #06 - Hiace
+                </span>
+                <span data-design-text-token="label-md" class="inline-flex items-center px-2.5 py-1 rounded-full bg-surface-container text-on-surface font-label text-label-md tabular-nums">
+                  18 Students
+                </span>
+              </div>
+
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">
+                Garden Town &amp; Muslim Town → Main Campus
+              </h2>
+
+              <div class="p-3 rounded-lg bg-surface-container-low border border-outline-variant/70 flex items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col min-w-0">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Zahid Hussain</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">0312-3345678</span>
+                </div>
+                <div class="flex items-center gap-gutter-xs shrink-0">
+                  <button type="button" data-action="Calling Zahid Hussain (0312-3345678)" aria-label="Call driver Zahid Hussain" class="route-action-btn inline-flex items-center justify-center w-9 h-9 rounded-md bg-primary-tint text-primary hover:bg-primary-container transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+                  </button>
+                  <button type="button" data-action="Opening WhatsApp chat with Zahid Hussain" aria-label="WhatsApp driver Zahid Hussain" class="route-action-btn inline-flex items-center justify-center w-9 h-9 rounded-md bg-paid-badge text-on-paid-badge hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <footer class="pt-gutter-sm border-t border-outline-variant/70 flex items-center justify-between">
+              <a href="#route-6" data-action="Viewing 18 students on Van #06 - Hiace" class="route-action-btn inline-flex items-center gap-gutter-xs font-label text-label-md text-primary hover:text-primary-hover transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">View Route Students</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var toast = document.getElementById('route-toast');
+      var toastText = document.getElementById('route-toast-text');
+      var addRouteBtn = document.getElementById('add-route-btn');
+
+      function showToast(msg) {
+        toastText.textContent = msg;
+        toast.hidden = false;
+      }
+
+      document.querySelectorAll('.route-action-btn').forEach(function (el) {
+        el.addEventListener('click', function (e) {
+          if (el.tagName === 'A') e.preventDefault();
+          showToast(el.getAttribute('data-action'));
+        });
+      });
+
+      addRouteBtn.addEventListener('click', function () {
+        showToast('New bus route form ready.');
+      });
+    })();
+  </script>
+
+
+</body></html>

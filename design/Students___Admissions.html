@@ -1,0 +1,679 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Students &amp; Admissions — School Management System</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="5bb19e05a7ba7f19===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-royal-blue': '#1E3A8A',
+        'soft-canvas': '#F4F7FB',
+        'primary': '#1E3A8A',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#05297A',
+        'primary-container': '#DCE1FF',
+        'on-primary-container': '#00164E',
+        'primary-tint': '#EFF0FF',
+        'secondary': '#3D4565',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DCE1FF',
+        'on-secondary-container': '#111A37',
+        'background': '#F4F7FB',
+        'on-background': '#181C1F',
+        'surface': '#FFFFFF',
+        'on-surface': '#181C1F',
+        'surface-container-low': '#F4F7FB',
+        'surface-container': '#EEF1F5',
+        'surface-container-high': '#E0E3E7',
+        'on-surface-variant': '#43474B',
+        'outline': '#74777B',
+        'outline-variant': '#E0E3E7',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'paid-badge': '#10B981',
+        'on-paid-badge': '#022C22',
+        'due-badge': '#EF4444',
+        'on-due-badge': '#3C0909',
+        'holiday-amber': '#F59E0B',
+        'on-holiday-amber': '#451A03',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'card': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-screen w-full flex flex-col lg:flex-row">
+    <!-- Left Royal Blue Sidebar Navigation (copied verbatim from AdminDashboard, active item = Students) -->
+    <aside class="w-full lg:w-[264px] lg:min-h-screen shrink-0 bg-deep-royal-blue text-on-primary flex flex-col justify-between p-gutter-lg gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand Header -->
+        <div class="flex items-center gap-gutter-md px-gutter-xs">
+          <div class="w-10 h-10 rounded-md bg-surface/15 border border-on-primary/25 flex items-center justify-center shrink-0" aria-hidden="true">
+            <span class="material-symbols-outlined text-[22px] text-on-primary">school</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-primary leading-tight">
+              School Management
+            </span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary/75">
+              Admin Portal
+            </span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Main navigation" class="flex flex-col gap-gutter-xs">
+          <a href="../dashboard/AdminDashboard.html" class="flex items-center gap-gutter-md px-gutter-md py-2.5 rounded-md text-on-primary/80 hover:bg-surface/10 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+
+          <a href="#students" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-2.5 rounded-md bg-surface/15 text-on-primary border border-on-primary/20 font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">groups</span>
+            <span data-design-text-token="label-lg">Students</span>
+          </a>
+
+          <a href="#fees" class="flex items-center gap-gutter-md px-gutter-md py-2.5 rounded-md text-on-primary/80 hover:bg-surface/10 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">payments</span>
+            <span data-design-text-token="label-lg">Fee &amp; Annual Fund</span>
+          </a>
+
+          <a href="#staff" class="flex items-center gap-gutter-md px-gutter-md py-2.5 rounded-md text-on-primary/80 hover:bg-surface/10 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">badge</span>
+            <span data-design-text-token="label-lg">Staff &amp; Salaries</span>
+          </a>
+
+          <a href="#transport" class="flex items-center gap-gutter-md px-gutter-md py-2.5 rounded-md text-on-primary/80 hover:bg-surface/10 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">directions_bus</span>
+            <span data-design-text-token="label-lg">Transport &amp; Routes</span>
+          </a>
+
+          <a href="#notices" class="flex items-center gap-gutter-md px-gutter-md py-2.5 rounded-md text-on-primary/80 hover:bg-surface/10 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">campaign</span>
+            <span data-design-text-token="label-lg">Notices &amp; Events</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Signed-in Principal Footer -->
+      <div class="pt-gutter-md border-t border-on-primary/20 flex items-center gap-gutter-md px-gutter-xs">
+        <div class="w-9 h-9 rounded-full bg-surface/15 border border-on-primary/25 flex items-center justify-center shrink-0">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary">TM</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary">
+            Dr. Tariq Mehmood
+          </span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary/75">
+            Principal
+          </span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Shell -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Bar (copied verbatim from AdminDashboard) -->
+      <header class="w-full bg-surface border-b border-outline-variant/80 px-gutter-lg lg:px-gutter-xl py-gutter-md flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-md">
+        <!-- Global Search Bar -->
+        <div class="relative w-full md:max-w-md flex items-center">
+          <span aria-hidden="true" class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-3.5 pointer-events-none">search</span>
+          <input id="student-search" type="search" aria-label="Search student by name, roll no, or class" placeholder="Search student by name, roll no, or class..." class="w-full pl-10 pr-4 py-2.5 rounded-md border border-outline-variant bg-surface-container-low text-on-surface font-body text-body-md placeholder:text-on-surface-variant/70 focus:bg-surface focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none transition-colors duration-state-change ease-state-change">
+        </div>
+
+        <!-- Date & Admin Badge -->
+        <div class="flex items-center flex-wrap gap-gutter-md">
+          <div class="inline-flex items-center gap-gutter-sm px-3 py-1.5 rounded-md bg-surface-container text-on-surface-variant">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">calendar_today</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">
+              Mon, Dec 21, 2026
+            </span>
+          </div>
+
+          <div class="inline-flex items-center gap-gutter-xs px-3.5 py-1.5 rounded-full bg-primary-tint text-on-primary-container border border-primary-container">
+            <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">admin_panel_settings</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary-container">
+              Admin / Principal
+            </span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main class="flex-1 p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg max-w-[1440px] w-full mx-auto">
+        <!-- Header Row: Title + Class Filter Chips + "+ New Admission" Button -->
+        <section class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">
+                Students &amp; Admissions
+              </h1>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                420 enrolled students across Playgroup through Class 10
+              </p>
+            </div>
+
+            <!-- Prominent Royal Blue "+ New Admission" Button -->
+            <!-- COMPONENT: button-with-icon -->
+            <button id="open-admission-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-primary text-on-primary font-label text-label-lg shadow-sm hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:scale-[0.99] transition-colors duration-state-change ease-state-change shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
+              <span data-design-text-token="label-lg">+ New Admission</span>
+            </button>
+          </div>
+
+          <!-- Class Filter Chips -->
+          <div role="group" aria-label="Filter students by class" class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" data-filter="all" aria-pressed="true" class="filter-chip px-gutter-md py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md border border-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">All</span>
+            </button>
+            <button type="button" data-filter="playgroup" aria-pressed="false" class="filter-chip px-gutter-md py-1.5 rounded-full bg-surface text-on-surface-variant font-label text-label-md border border-outline-variant hover:border-primary hover:text-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">Playgroup</span>
+            </button>
+            <button type="button" data-filter="nursery" aria-pressed="false" class="filter-chip px-gutter-md py-1.5 rounded-full bg-surface text-on-surface-variant font-label text-label-md border border-outline-variant hover:border-primary hover:text-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">Nursery</span>
+            </button>
+            <button type="button" data-filter="prep" aria-pressed="false" class="filter-chip px-gutter-md py-1.5 rounded-full bg-surface text-on-surface-variant font-label text-label-md border border-outline-variant hover:border-primary hover:text-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">Prep</span>
+            </button>
+            <button type="button" data-filter="class1-10" aria-pressed="false" class="filter-chip px-gutter-md py-1.5 rounded-full bg-surface text-on-surface-variant font-label text-label-md border border-outline-variant hover:border-primary hover:text-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">Class 1–10</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Split Workspace: Elevated Data Table + Slide-Over "+ New Admission" Form Panel Mockup -->
+        <section class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
+          <!-- Elevated Data Table Card -->
+          <!-- COMPONENT: card-elevated -->
+          <article id="table-card" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="xl:col-span-8 rounded-card bg-surface text-on-surface shadow-[0_4px_12px_-2px_rgba(30,58,138,0.06),0_20px_44px_-12px_rgba(24,28,31,0.08)] border border-outline-variant/60 overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-surface-container-low border-b border-outline-variant">
+                    <th scope="col" class="px-gutter-md py-3.5 font-label text-label-md text-on-surface-variant">
+                      <span data-design-text-token="label-md">Roll No</span>
+                    </th>
+                    <th scope="col" class="px-gutter-md py-3.5 font-label text-label-md text-on-surface-variant">
+                      <span data-design-text-token="label-md">Student</span>
+                    </th>
+                    <th scope="col" class="px-gutter-md py-3.5 font-label text-label-md text-on-surface-variant">
+                      <span data-design-text-token="label-md">Father&#39;s Name</span>
+                    </th>
+                    <th scope="col" class="px-gutter-md py-3.5 font-label text-label-md text-on-surface-variant">
+                      <span data-design-text-token="label-md">Class/Section</span>
+                    </th>
+                    <th scope="col" class="px-gutter-md py-3.5 font-label text-label-md text-on-surface-variant">
+                      <span data-design-text-token="label-md">Phone</span>
+                    </th>
+                    <th scope="col" class="px-gutter-md py-3.5 font-label text-label-md text-on-surface-variant">
+                      <span data-design-text-token="label-md">Monthly Fee</span>
+                    </th>
+                    <th scope="col" class="px-gutter-md py-3.5 font-label text-label-md text-on-surface-variant">
+                      <span data-design-text-token="label-md">Annual Fund</span>
+                    </th>
+                    <th scope="col" class="px-gutter-md py-3.5 font-label text-label-md text-on-surface-variant text-right">
+                      <span data-design-text-token="label-md">Actions</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody id="students-tbody" class="divide-y divide-outline-variant/70">
+                  <tr data-category="class1-10" class="hover:bg-surface-container-low/70 transition-colors duration-state-change ease-state-change">
+                    <td class="px-gutter-md py-3.5 font-mono text-mono-sm text-on-surface-variant tabular-nums whitespace-nowrap">
+                      <span data-design-text-token="mono-sm">#2026-0412</span>
+                    </td>
+                    <td class="px-gutter-md py-3.5">
+                      <div class="flex items-center gap-gutter-sm">
+                        <div class="w-8 h-8 rounded-full bg-primary-tint text-primary flex items-center justify-center shrink-0">
+                          <span data-design-text-token="label-md" class="font-label text-label-md">AK</span>
+                        </div>
+                        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Ayesha Khan</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-variant">
+                      <span data-design-text-token="body-md">Salman Khan</span>
+                    </td>
+                    <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface">
+                      <span data-design-text-token="body-md">Class 8-A</span>
+                    </td>
+                    <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">
+                      <span data-design-text-token="body-md">0300-4128901</span>
+                    </td>
+                    <td class="px-gutter-md py-3.5 font-label text-label-lg text-on-surface tabular-nums whitespace-nowrap">
+                      <span data-design-text-token="label-lg">Rs. 18,500</span>
+                    </td>
+                    <td class="px-gutter-md py-3.5">
+                      <span data-design-text-token="label-md" class="inline-flex items-center px-2.5 py-1 rounded-full bg-paid-badge text-on-paid-badge font-label text-label-md">Paid</span>
+                    </td>
+                    <td class="px-gutter-md py-3.5 text-right">
+                      <div class="inline-flex items-center gap-gutter-xs">
+                        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="View Ayesha Khan" class="inline-flex items-center justify-center w-8 h-8 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors duration-state-change ease-state-change">
+                          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                        </button>
+                        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Edit Ayesha Khan" class="inline-flex items-center justify-center w-8 h-8 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors duration-state-change ease-state-change">
+                          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr data-category="class1-10" class="hover:bg-surface-container-low/70 transition-colors duration-state-change ease-state-change">
+                    <td class="px-gutter-md py-3.5 font-mono text-mono-sm text-on-surface-variant tabular-nums whitespace-nowrap">
+                      <span data-design-text-token="mono-sm">#2026-0189</span>
+                    </td>
+                    <td class="px-gutter-md py-3.5">
+                      <div class="flex items-center gap-gutter-sm">
+                        <div class="w-8 h-8 rounded-full bg-primary-tint text-primary flex items-center justify-center shrink-0">
+                          <span data-design-text-token="label-md" class="font-label text-label-md">HR</span>
+                        </div>
+                        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Hamza Raza</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-variant">
+                      <span data-design-text-token="body-md">Asif Raza</span>
+                    </td>
+                    <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface">
+                      <span data-design-text-token="body-md">Class 10-B</span>
+                    </td>
+                    <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">
+                      <span data-design-text-token="body-md">0321-8845120</span>
+                    </td>
+                    <td class="px-gutter-md py-3.5 font-label text-label-lg text-on-surface tabular-nums whitespace-nowrap">
+                      <span data-design-text-token="label-lg">Rs. 22,000</span>
+                    </td>
+                    <td class="px-gutter-md py-3.5">
+                      <span data-design-text-token="label-md" class="inline-flex items-center px-2.5 py-1 rounded-full bg-due-badge text-on-due-badge font-label text-label-md">Due</span>
+                    </td>
+                    <td class="px-gutter-md py-3.5 text-right">
+                      <div class="inline-flex items-center gap-gutter-xs">
+                        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="View Hamza Raza" class="inline-flex items-center justify-center w-8 h-8 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors duration-state-change ease-state-change">
+                          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                        </button>
+                        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Edit Hamza Raza" class="inline-flex items-center justify-center w-8 h-8 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors duration-state-change ease-state-change">
+                          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr data-category="playgroup" class="hover:bg-surface-container-low/70 transition-colors duration-state-change ease-state-change">
+                    <td class="px-gutter-md py-3.5 font-mono text-mono-sm text-on-surface-variant tabular-nums whitespace-nowrap">
+                      <span data-design-text-token="mono-sm">#2026-0604</span>
+                    </td>
+                    <td class="px-gutter-md py-3.5">
+                      <div class="flex items-center gap-gutter-sm">
+                        <div class="w-8 h-8 rounded-full bg-primary-tint text-primary flex items-center justify-center shrink-0">
+                          <span data-design-text-token="label-md" class="font-label text-label-md">MA</span>
+                        </div>
+                        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Maryam Ali</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-variant">
+                      <span data-design-text-token="body-md">Kamran Ali</span>
+                    </td>
+                    <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface">
+                      <span data-design-text-token="body-md">Playgroup-A</span>
+                    </td>
+                    <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">
+                      <span data-design-text-token="body-md">0333-9012344</span>
+                    </td>
+                    <td class="px-gutter-md py-3.5 font-label text-label-lg text-on-surface tabular-nums whitespace-nowrap">
+                      <span data-design-text-token="label-lg">Rs. 13,500</span>
+                    </td>
+                    <td class="px-gutter-md py-3.5">
+                      <span data-design-text-token="label-md" class="inline-flex items-center px-2.5 py-1 rounded-full bg-paid-badge text-on-paid-badge font-label text-label-md">Paid</span>
+                    </td>
+                    <td class="px-gutter-md py-3.5 text-right">
+                      <div class="inline-flex items-center gap-gutter-xs">
+                        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="View Maryam Ali" class="inline-flex items-center justify-center w-8 h-8 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors duration-state-change ease-state-change">
+                          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                        </button>
+                        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Edit Maryam Ali" class="inline-flex items-center justify-center w-8 h-8 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors duration-state-change ease-state-change">
+                          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr data-category="nursery" class="hover:bg-surface-container-low/70 transition-colors duration-state-change ease-state-change">
+                    <td class="px-gutter-md py-3.5 font-mono text-mono-sm text-on-surface-variant tabular-nums whitespace-nowrap">
+                      <span data-design-text-token="mono-sm">#2026-0571</span>
+                    </td>
+                    <td class="px-gutter-md py-3.5">
+                      <div class="flex items-center gap-gutter-sm">
+                        <div class="w-8 h-8 rounded-full bg-primary-tint text-primary flex items-center justify-center shrink-0">
+                          <span data-design-text-token="label-md" class="font-label text-label-md">ZI</span>
+                        </div>
+                        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Zainab Imran</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-variant">
+                      <span data-design-text-token="body-md">Imran Qureshi</span>
+                    </td>
+                    <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface">
+                      <span data-design-text-token="body-md">Nursery-B</span>
+                    </td>
+                    <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">
+                      <span data-design-text-token="body-md">0345-5521098</span>
+                    </td>
+                    <td class="px-gutter-md py-3.5 font-label text-label-lg text-on-surface tabular-nums whitespace-nowrap">
+                      <span data-design-text-token="label-lg">Rs. 14,000</span>
+                    </td>
+                    <td class="px-gutter-md py-3.5">
+                      <span data-design-text-token="label-md" class="inline-flex items-center px-2.5 py-1 rounded-full bg-paid-badge text-on-paid-badge font-label text-label-md">Paid</span>
+                    </td>
+                    <td class="px-gutter-md py-3.5 text-right">
+                      <div class="inline-flex items-center gap-gutter-xs">
+                        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="View Zainab Imran" class="inline-flex items-center justify-center w-8 h-8 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors duration-state-change ease-state-change">
+                          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                        </button>
+                        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Edit Zainab Imran" class="inline-flex items-center justify-center w-8 h-8 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors duration-state-change ease-state-change">
+                          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr data-category="prep" class="hover:bg-surface-container-low/70 transition-colors duration-state-change ease-state-change">
+                    <td class="px-gutter-md py-3.5 font-mono text-mono-sm text-on-surface-variant tabular-nums whitespace-nowrap">
+                      <span data-design-text-token="mono-sm">#2026-0538</span>
+                    </td>
+                    <td class="px-gutter-md py-3.5">
+                      <div class="flex items-center gap-gutter-sm">
+                        <div class="w-8 h-8 rounded-full bg-primary-tint text-primary flex items-center justify-center shrink-0">
+                          <span data-design-text-token="label-md" class="font-label text-label-md">UF</span>
+                        </div>
+                        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Usman Farooq</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-variant">
+                      <span data-design-text-token="body-md">Farooq Hassan</span>
+                    </td>
+                    <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface">
+                      <span data-design-text-token="body-md">Prep-A</span>
+                    </td>
+                    <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">
+                      <span data-design-text-token="body-md">0301-7734210</span>
+                    </td>
+                    <td class="px-gutter-md py-3.5 font-label text-label-lg text-on-surface tabular-nums whitespace-nowrap">
+                      <span data-design-text-token="label-lg">Rs. 14,500</span>
+                    </td>
+                    <td class="px-gutter-md py-3.5">
+                      <span data-design-text-token="label-md" class="inline-flex items-center px-2.5 py-1 rounded-full bg-due-badge text-on-due-badge font-label text-label-md">Due</span>
+                    </td>
+                    <td class="px-gutter-md py-3.5 text-right">
+                      <div class="inline-flex items-center gap-gutter-xs">
+                        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="View Usman Farooq" class="inline-flex items-center justify-center w-8 h-8 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors duration-state-change ease-state-change">
+                          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                        </button>
+                        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Edit Usman Farooq" class="inline-flex items-center justify-center w-8 h-8 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors duration-state-change ease-state-change">
+                          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr data-category="class1-10" class="hover:bg-surface-container-low/70 transition-colors duration-state-change ease-state-change">
+                    <td class="px-gutter-md py-3.5 font-mono text-mono-sm text-on-surface-variant tabular-nums whitespace-nowrap">
+                      <span data-design-text-token="mono-sm">#2026-0305</span>
+                    </td>
+                    <td class="px-gutter-md py-3.5">
+                      <div class="flex items-center gap-gutter-sm">
+                        <div class="w-8 h-8 rounded-full bg-primary-tint text-primary flex items-center justify-center shrink-0">
+                          <span data-design-text-token="label-md" class="font-label text-label-md">BA</span>
+                        </div>
+                        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Bilal Ahmed</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-variant">
+                      <span data-design-text-token="body-md">Nadeem Ahmed</span>
+                    </td>
+                    <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface">
+                      <span data-design-text-token="body-md">Class 9-A</span>
+                    </td>
+                    <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">
+                      <span data-design-text-token="body-md">0312-6619043</span>
+                    </td>
+                    <td class="px-gutter-md py-3.5 font-label text-label-lg text-on-surface tabular-nums whitespace-nowrap">
+                      <span data-design-text-token="label-lg">Rs. 19,500</span>
+                    </td>
+                    <td class="px-gutter-md py-3.5">
+                      <span data-design-text-token="label-md" class="inline-flex items-center px-2.5 py-1 rounded-full bg-paid-badge text-on-paid-badge font-label text-label-md">Paid</span>
+                    </td>
+                    <td class="px-gutter-md py-3.5 text-right">
+                      <div class="inline-flex items-center gap-gutter-xs">
+                        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="View Bilal Ahmed" class="inline-flex items-center justify-center w-8 h-8 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors duration-state-change ease-state-change">
+                          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                        </button>
+                        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Edit Bilal Ahmed" class="inline-flex items-center justify-center w-8 h-8 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors duration-state-change ease-state-change">
+                          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Slide-Over Form Panel Mockup for "+ New Admission" -->
+          <aside id="admission-panel" aria-label="New Admission form" class="xl:col-span-4 rounded-card bg-surface text-on-surface p-gutter-lg shadow-[0_4px_12px_-2px_rgba(30,58,138,0.06),0_20px_44px_-12px_rgba(24,28,31,0.08)] border border-primary-container flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm pb-gutter-sm border-b border-outline-variant">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">
+                  New Admission
+                </h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                  Enroll a student and assign fee schedule
+                </p>
+              </div>
+              <button id="close-admission-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close New Admission panel" class="inline-flex items-center justify-center w-8 h-8 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+              </button>
+            </header>
+
+            <form id="admission-form" class="flex flex-col gap-gutter-md" novalidate>
+              <!-- Student Name -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Student Name</span>
+                <input type="text" name="studentName" placeholder="e.g. Rayyan Siddiqui" class="w-full px-3.5 py-2 rounded-md border border-outline-variant bg-surface text-on-surface font-body text-body-md placeholder:text-on-surface-variant/60 focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none transition-colors duration-state-change ease-state-change">
+              </label>
+
+              <!-- Father Name -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Father Name</span>
+                <input type="text" name="fatherName" placeholder="e.g. Tariq Siddiqui" class="w-full px-3.5 py-2 rounded-md border border-outline-variant bg-surface text-on-surface font-body text-body-md placeholder:text-on-surface-variant/60 focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none transition-colors duration-state-change ease-state-change">
+              </label>
+
+              <!-- Class & Phone Row -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Class</span>
+                  <select name="studentClass" class="w-full px-3 py-2 rounded-md border border-outline-variant bg-surface text-on-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none transition-colors duration-state-change ease-state-change">
+                    <option value="Playgroup">Playgroup</option>
+                    <option value="Nursery">Nursery</option>
+                    <option value="Prep">Prep</option>
+                    <option value="Class 1">Class 1</option>
+                    <option value="Class 5">Class 5</option>
+                    <option value="Class 8" selected>Class 8</option>
+                    <option value="Class 10">Class 10</option>
+                  </select>
+                </label>
+
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Phone</span>
+                  <input type="tel" inputmode="tel" name="phone" placeholder="0300-0000000" class="w-full px-3 py-2 rounded-md border border-outline-variant bg-surface text-on-surface font-body text-body-md tabular-nums placeholder:text-on-surface-variant/60 focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none transition-colors duration-state-change ease-state-change">
+                </label>
+              </div>
+
+              <!-- Monthly Fee & Annual Fund Row -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Monthly Fee</span>
+                  <input type="text" inputmode="numeric" name="monthlyFee" value="Rs. 18,500" class="w-full px-3 py-2 rounded-md border border-outline-variant bg-surface text-on-surface font-body text-body-md tabular-nums focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none transition-colors duration-state-change ease-state-change">
+                </label>
+
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Annual Fund</span>
+                  <input type="text" inputmode="numeric" name="annualFund" value="Rs. 12,000" class="w-full px-3 py-2 rounded-md border border-outline-variant bg-surface text-on-surface font-body text-body-md tabular-nums focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none transition-colors duration-state-change ease-state-change">
+                </label>
+              </div>
+
+              <!-- Bus Route Dropdown -->
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Bus Route</span>
+                <select name="busRoute" class="w-full px-3.5 py-2 rounded-md border border-outline-variant bg-surface text-on-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none transition-colors duration-state-change ease-state-change">
+                  <option value="none">No Transport (Self Drop-off)</option>
+                  <option value="route-1" selected>Route 01 — Model Town &amp; Gulberg</option>
+                  <option value="route-2">Route 02 — DHA Phase 1–4</option>
+                  <option value="route-3">Route 03 — Johar Town &amp; Wapda Town</option>
+                  <option value="route-4">Route 04 — Cantt &amp; Cavalry Ground</option>
+                </select>
+              </label>
+
+              <!-- Form Actions -->
+              <div class="pt-gutter-sm flex items-center justify-end gap-gutter-sm border-t border-outline-variant">
+                <button id="cancel-admission-btn" type="button" class="px-gutter-md py-2.5 rounded-md bg-surface text-on-surface-variant border border-outline-variant hover:bg-surface-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg">Cancel</span>
+                </button>
+                <!-- COMPONENT: button-primary -->
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="px-gutter-md py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg shadow-sm hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg">Save Admission</span>
+                </button>
+              </div>
+            </form>
+          </aside>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var filterChips = document.querySelectorAll('.filter-chip');
+      var rows = document.querySelectorAll('#students-tbody tr');
+      var panel = document.getElementById('admission-panel');
+      var tableCard = document.getElementById('table-card');
+      var openBtn = document.getElementById('open-admission-btn');
+      var closeBtn = document.getElementById('close-admission-btn');
+      var cancelBtn = document.getElementById('cancel-admission-btn');
+
+      var activeChipClasses = ['bg-primary', 'text-on-primary', 'border-primary'];
+      var inactiveChipClasses = ['bg-surface', 'text-on-surface-variant', 'border-outline-variant'];
+
+      filterChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var target = chip.getAttribute('data-filter');
+          filterChips.forEach(function (c) {
+            var isSelected = c === chip;
+            c.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+            activeChipClasses.forEach(function (cls) { c.classList.toggle(cls, isSelected); });
+            inactiveChipClasses.forEach(function (cls) { c.classList.toggle(cls, !isSelected); });
+          });
+
+          rows.forEach(function (row) {
+            var cat = row.getAttribute('data-category');
+            row.hidden = target !== 'all' && cat !== target;
+          });
+        });
+      });
+
+      function setPanelOpen(isOpen) {
+        panel.hidden = !isOpen;
+        tableCard.classList.toggle('xl:col-span-8', isOpen);
+        tableCard.classList.toggle('xl:col-span-12', !isOpen);
+      }
+
+      openBtn.addEventListener('click', function () { setPanelOpen(true); });
+      closeBtn.addEventListener('click', function () { setPanelOpen(false); });
+      cancelBtn.addEventListener('click', function () { setPanelOpen(false); });
+    })();
+  </script>
+
+
+</body></html>

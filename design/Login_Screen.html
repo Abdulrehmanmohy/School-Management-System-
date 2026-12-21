@@ -1,0 +1,312 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — School Management System</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="5bb19e05a7ba7f19===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-royal-blue': '#1E3A8A',
+        'soft-canvas': '#F4F7FB',
+        'primary': '#1E3A8A',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#05297A',
+        'primary-container': '#DCE1FF',
+        'on-primary-container': '#00164E',
+        'primary-tint': '#EFF0FF',
+        'secondary': '#3D4565',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DCE1FF',
+        'on-secondary-container': '#111A37',
+        'background': '#F4F7FB',
+        'on-background': '#181C1F',
+        'surface': '#FFFFFF',
+        'on-surface': '#181C1F',
+        'surface-container-low': '#F4F7FB',
+        'surface-container': '#EEF1F5',
+        'surface-container-high': '#E0E3E7',
+        'on-surface-variant': '#43474B',
+        'outline': '#74777B',
+        'outline-variant': '#E0E3E7',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'paid-badge': '#10B981',
+        'on-paid-badge': '#022C22',
+        'due-badge': '#EF4444',
+        'on-due-badge': '#3C0909',
+        'holiday-amber': '#F59E0B',
+        'on-holiday-amber': '#451A03',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'card': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <main class="min-h-screen w-full flex flex-col items-center justify-center p-page-margin">
+    <!-- Centered Soft-Elevated Login Card (20px radius) -->
+    <!-- COMPONENT: card-elevated -->
+    <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full max-w-[920px] rounded-card bg-surface text-on-surface shadow-[0_4px_12px_-2px_rgba(30,58,138,0.06),0_20px_44px_-12px_rgba(24,28,31,0.08)] border border-outline-variant/70 overflow-hidden grid grid-cols-1 md:grid-cols-12">
+      <!-- Left / Top Deep Royal Blue Academic Branding Header -->
+      <section class="md:col-span-5 bg-deep-royal-blue text-on-primary p-gutter-xl flex flex-col justify-between gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-lg">
+          <!-- School Logo Placeholder -->
+          <div class="w-14 h-14 rounded-lg bg-surface/15 border border-on-primary/25 flex items-center justify-center" aria-label="School logo placeholder">
+            <span class="material-symbols-outlined text-[28px] text-on-primary" aria-hidden="true">school</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-primary text-balance">
+              School Management System
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-primary/85 text-pretty">
+              Unified academic administration for student records, attendance, and front-office operations.
+            </p>
+          </div>
+        </div>
+
+        <div class="pt-gutter-md border-t border-on-primary/20 flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary/80">
+            Academic Portal
+          </span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-primary/90 tabular-nums">
+            2026–2027
+          </span>
+        </div>
+      </section>
+
+      <!-- Right Login Form Area -->
+      <section class="md:col-span-7 p-gutter-xl flex flex-col justify-center gap-gutter-lg bg-surface">
+        <header class="flex flex-col gap-gutter-xs">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+            Sign in to your account
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+            Select your access role and enter your institutional credentials.
+          </p>
+        </header>
+
+        <!-- Quick Role Selector Pills -->
+        <div class="flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">
+            Quick Role Selector
+          </span>
+          <div role="group" aria-label="Select access role" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+            <button type="button" id="role-admin" data-role="admin" aria-pressed="true" class="role-pill inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg border border-primary shadow-sm transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">admin_panel_settings</span>
+              <span data-design-text-token="label-lg">Admin / Principal</span>
+            </button>
+
+            <button type="button" id="role-clerk" data-role="clerk" aria-pressed="false" class="role-pill inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-full bg-surface-container text-on-surface-variant font-label text-label-lg border border-outline-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">badge</span>
+              <span data-design-text-token="label-lg">Reception / Clerk</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" class="flex flex-col gap-gutter-md" novalidate>
+          <!-- Email / Username Input -->
+          <!-- COMPONENT: input-field-icon -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+              Email or Username
+            </span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-3.5 pointer-events-none">person</span>
+              <input id="username-input" name="username" type="text" autocomplete="username" placeholder="principal@school.edu" class="w-full pl-10 pr-3.5 py-2.5 rounded-md border border-outline-variant bg-surface text-on-surface font-body text-body-md placeholder:text-on-surface-variant/60 focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none transition-colors duration-state-change ease-state-change" required>
+            </div>
+          </label>
+
+          <!-- Password Input -->
+          <!-- COMPONENT: input-field-icon -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+              Password
+            </span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-3.5 pointer-events-none">lock</span>
+              <input id="password-input" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" class="w-full pl-10 pr-11 py-2.5 rounded-md border border-outline-variant bg-surface text-on-surface font-body text-body-md placeholder:text-on-surface-variant/60 focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none transition-colors duration-state-change ease-state-change" required>
+              <!-- COMPONENT: button-icon -->
+              <button id="toggle-password" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Show password" class="inline-flex items-center justify-center w-9 h-9 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change absolute right-1">
+                <span id="toggle-password-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </label>
+
+          <!-- Remember Me & Forgot Password Row -->
+          <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+            <!-- COMPONENT: checkbox-standard -->
+            <label data-component-id="checkbox-standard" data-component-type="checkbox" data-component-variant="standard" class="inline-flex items-center gap-gutter-sm cursor-pointer select-none">
+              <input type="checkbox" name="remember" value="yes" class="w-4 h-4 rounded-sm border-outline text-primary focus:ring-2 focus:ring-primary-container focus:ring-offset-0 transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Remember Me
+              </span>
+            </label>
+
+            <a href="#reset-password" data-design-text-token="label-md" class="font-label text-label-md text-primary hover:text-primary-hover focus-visible:outline-none focus-visible:underline transition-colors duration-state-change ease-state-change">
+              Forgot password?
+            </a>
+          </div>
+
+          <!-- Inline Status Feedback -->
+          <div id="login-status" hidden role="status" class="px-3.5 py-2.5 rounded-md bg-primary-tint text-on-primary-container border border-primary-container flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">verified_user</span>
+            <span id="login-status-text" data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary-container"></span>
+          </div>
+
+          <!-- Bold Royal Blue Sign In Button -->
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-primary text-on-primary font-label text-label-lg shadow-sm hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:scale-[0.99] transition-colors duration-state-change ease-state-change mt-gutter-xs">
+            <span data-design-text-token="label-lg">Sign In</span>
+          </button>
+        </form>
+      </section>
+    </article>
+  </main>
+
+  <script>
+    (function () {
+      var adminPill = document.getElementById('role-admin');
+      var clerkPill = document.getElementById('role-clerk');
+      var usernameInput = document.getElementById('username-input');
+      var passwordInput = document.getElementById('password-input');
+      var togglePasswordBtn = document.getElementById('toggle-password');
+      var togglePasswordIcon = document.getElementById('toggle-password-icon');
+      var loginForm = document.getElementById('login-form');
+      var loginStatus = document.getElementById('login-status');
+      var loginStatusText = document.getElementById('login-status-text');
+
+      var activeRole = 'Admin / Principal';
+
+      var activeClasses = ['bg-primary', 'text-on-primary', 'border-primary', 'shadow-sm'];
+      var inactiveClasses = ['bg-surface-container', 'text-on-surface-variant', 'border-outline-variant', 'hover:bg-surface-container-high', 'hover:text-on-surface'];
+
+      function setRole(roleKey) {
+        var isAdmin = roleKey === 'admin';
+        activeRole = isAdmin ? 'Admin / Principal' : 'Reception / Clerk';
+
+        adminPill.setAttribute('aria-pressed', isAdmin ? 'true' : 'false');
+        clerkPill.setAttribute('aria-pressed', isAdmin ? 'false' : 'true');
+
+        activeClasses.forEach(function (cls) {
+          adminPill.classList.toggle(cls, isAdmin);
+          clerkPill.classList.toggle(cls, !isAdmin);
+        });
+        inactiveClasses.forEach(function (cls) {
+          adminPill.classList.toggle(cls, !isAdmin);
+          clerkPill.classList.toggle(cls, isAdmin);
+        });
+
+        usernameInput.placeholder = isAdmin ? 'principal@school.edu' : 'clerk@school.edu';
+        loginStatus.hidden = true;
+      }
+
+      adminPill.addEventListener('click', function () { setRole('admin'); });
+      clerkPill.addEventListener('click', function () { setRole('clerk'); });
+
+      togglePasswordBtn.addEventListener('click', function () {
+        var isHidden = passwordInput.type === 'password';
+        passwordInput.type = isHidden ? 'text' : 'password';
+        togglePasswordIcon.textContent = isHidden ? 'visibility_off' : 'visibility';
+        togglePasswordBtn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+      });
+
+      loginForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var userVal = usernameInput.value.trim();
+        loginStatusText.textContent = userVal
+          ? 'Ready to sign in as ' + activeRole + ' (' + userVal + ').'
+          : 'Signing in to ' + activeRole + ' workspace.';
+        loginStatus.hidden = false;
+      });
+    })();
+  </script>
+
+
+</body></html>

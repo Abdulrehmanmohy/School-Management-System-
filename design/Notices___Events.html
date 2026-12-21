@@ -1,0 +1,479 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notices, Calendar &amp; Events — School Management System</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="5bb19e05a7ba7f19===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-royal-blue': '#1E3A8A',
+        'soft-canvas': '#F4F7FB',
+        'primary': '#1E3A8A',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#05297A',
+        'primary-container': '#DCE1FF',
+        'on-primary-container': '#00164E',
+        'primary-tint': '#EFF0FF',
+        'secondary': '#3D4565',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DCE1FF',
+        'on-secondary-container': '#111A37',
+        'background': '#F4F7FB',
+        'on-background': '#181C1F',
+        'surface': '#FFFFFF',
+        'on-surface': '#181C1F',
+        'surface-container-low': '#F4F7FB',
+        'surface-container': '#EEF1F5',
+        'surface-container-high': '#E0E3E7',
+        'on-surface-variant': '#43474B',
+        'outline': '#74777B',
+        'outline-variant': '#E0E3E7',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'paid-badge': '#10B981',
+        'on-paid-badge': '#022C22',
+        'due-badge': '#EF4444',
+        'on-due-badge': '#3C0909',
+        'holiday-amber': '#F59E0B',
+        'on-holiday-amber': '#451A03',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'card': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-screen w-full flex flex-col lg:flex-row">
+    <!-- Left Royal Blue Sidebar Navigation (copied verbatim, active item = Notices & Events) -->
+    <aside class="w-full lg:w-[264px] lg:min-h-screen shrink-0 bg-deep-royal-blue text-on-primary flex flex-col justify-between p-gutter-lg gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand Header -->
+        <div class="flex items-center gap-gutter-md px-gutter-xs">
+          <div class="w-10 h-10 rounded-md bg-surface/15 border border-on-primary/25 flex items-center justify-center shrink-0" aria-hidden="true">
+            <span class="material-symbols-outlined text-[22px] text-on-primary">school</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-primary leading-tight">
+              School Management
+            </span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary/75">
+              Admin Portal
+            </span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Main navigation" class="flex flex-col gap-gutter-xs">
+          <a href="../dashboard/AdminDashboard.html" class="flex items-center gap-gutter-md px-gutter-md py-2.5 rounded-md text-on-primary/80 hover:bg-surface/10 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+
+          <a href="../students/StudentsAdmissions.html" class="flex items-center gap-gutter-md px-gutter-md py-2.5 rounded-md text-on-primary/80 hover:bg-surface/10 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span>
+            <span data-design-text-token="label-lg">Students</span>
+          </a>
+
+          <a href="../fees/FeeTracker.html" class="flex items-center gap-gutter-md px-gutter-md py-2.5 rounded-md text-on-primary/80 hover:bg-surface/10 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">payments</span>
+            <span data-design-text-token="label-lg">Fee &amp; Annual Fund</span>
+          </a>
+
+          <a href="../staff/StaffSalaries.html" class="flex items-center gap-gutter-md px-gutter-md py-2.5 rounded-md text-on-primary/80 hover:bg-surface/10 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">badge</span>
+            <span data-design-text-token="label-lg">Staff &amp; Salaries</span>
+          </a>
+
+          <a href="../transport/TransportRoutes.html" class="flex items-center gap-gutter-md px-gutter-md py-2.5 rounded-md text-on-primary/80 hover:bg-surface/10 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">directions_bus</span>
+            <span data-design-text-token="label-lg">Transport &amp; Routes</span>
+          </a>
+
+          <a href="#notices" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-2.5 rounded-md bg-surface/15 text-on-primary border border-on-primary/20 font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">campaign</span>
+            <span data-design-text-token="label-lg">Notices &amp; Events</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Signed-in Principal Footer -->
+      <div class="pt-gutter-md border-t border-on-primary/20 flex items-center gap-gutter-md px-gutter-xs">
+        <div class="w-9 h-9 rounded-full bg-surface/15 border border-on-primary/25 flex items-center justify-center shrink-0">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary">TM</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary">
+            Dr. Tariq Mehmood
+          </span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary/75">
+            Principal
+          </span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Shell -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Bar (copied verbatim) -->
+      <header class="w-full bg-surface border-b border-outline-variant/80 px-gutter-lg lg:px-gutter-xl py-gutter-md flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-md">
+        <!-- Global Search Bar -->
+        <div class="relative w-full md:max-w-md flex items-center">
+          <span aria-hidden="true" class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-3.5 pointer-events-none">search</span>
+          <input type="search" aria-label="Search student by name, roll no, or class" placeholder="Search student by name, roll no, or class..." class="w-full pl-10 pr-4 py-2.5 rounded-md border border-outline-variant bg-surface-container-low text-on-surface font-body text-body-md placeholder:text-on-surface-variant/70 focus:bg-surface focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none transition-colors duration-state-change ease-state-change">
+        </div>
+
+        <!-- Date & Admin Badge -->
+        <div class="flex items-center flex-wrap gap-gutter-md">
+          <div class="inline-flex items-center gap-gutter-sm px-3 py-1.5 rounded-md bg-surface-container text-on-surface-variant">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">calendar_today</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">
+              Mon, Dec 21, 2026
+            </span>
+          </div>
+
+          <div class="inline-flex items-center gap-gutter-xs px-3.5 py-1.5 rounded-full bg-primary-tint text-on-primary-container border border-primary-container">
+            <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">admin_panel_settings</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary-container">
+              Admin / Principal
+            </span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main class="flex-1 p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg max-w-[1440px] w-full mx-auto">
+        <!-- Prominent Top Banner: School Status: OPEN (toggleable to CLOSED / Holiday) -->
+        <section id="status-banner" aria-label="Today&#39;s school status" class="rounded-card bg-surface text-on-surface p-gutter-lg shadow-[0_4px_12px_-2px_rgba(30,58,138,0.06),0_20px_44px_-12px_rgba(24,28,31,0.08)] border border-outline-variant/70 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <div id="status-icon-box" class="w-12 h-12 rounded-lg bg-paid-badge text-on-paid-badge flex items-center justify-center shrink-0" aria-hidden="true">
+              <span id="status-icon" class="material-symbols-outlined text-[24px]">verified</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center flex-wrap gap-gutter-sm">
+                <span id="status-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+                  School Status: OPEN
+                </span>
+                <span id="status-pill" data-design-text-token="label-md" class="px-3 py-0.5 rounded-full bg-paid-badge text-on-paid-badge font-label text-label-md">
+                  Regular Classes
+                </span>
+              </div>
+              <p id="status-desc" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Monday, December 21, 2026 · Normal morning schedule (8:00 AM – 1:45 PM)
+              </p>
+            </div>
+          </div>
+
+          <button id="toggle-school-status" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-md bg-surface-container text-on-surface hover:bg-surface-container-high border border-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">swap_horiz</span>
+            <span id="toggle-status-label" data-design-text-token="label-lg">Switch to CLOSED / Holiday</span>
+          </button>
+        </section>
+
+        <!-- Header with "+ Add Notice / Event" Button -->
+        <section class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">
+              Notices, Calendar &amp; Events
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Publish school-wide circulars, exam timetables, holidays, and urgent alerts
+            </p>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm flex-wrap">
+            <div id="notice-toast" hidden role="status" class="px-gutter-md py-2 rounded-full bg-primary-tint text-on-primary-container border border-primary-container inline-flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">check_circle</span>
+              <span id="notice-toast-text" data-design-text-token="label-md" class="font-label text-label-md text-on-primary-container"></span>
+            </div>
+
+            <!-- COMPONENT: button-with-icon -->
+            <button id="add-notice-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-primary text-on-primary font-label text-label-lg shadow-sm hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:scale-[0.99] transition-colors duration-state-change ease-state-change shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">post_add</span>
+              <span data-design-text-token="label-lg">+ Add Notice / Event</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Clean Grid of Color-Coded Notice Cards -->
+        <section aria-label="School notices and events" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <!-- Card 1: Urgent Announcement (Coral Red #EF4444) -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="notice-card h-full rounded-card bg-surface text-on-surface p-gutter-lg shadow-[0_4px_12px_-2px_rgba(30,58,138,0.06),0_20px_44px_-12px_rgba(24,28,31,0.08)] border border-outline-variant/60 flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-md" class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-due-badge text-on-due-badge font-label text-label-md">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">priority_high</span>
+                  Urgent Announcement
+                </span>
+                <div class="flex items-center gap-gutter-xs">
+                  <button type="button" data-action="Editing Urgent Announcement" aria-label="Edit Winter Fog Timing Adjustment" class="notice-action inline-flex items-center justify-center w-8 h-8 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                  </button>
+                  <button type="button" data-action="Removed notice" aria-label="Delete Winter Fog Timing Adjustment" class="notice-delete inline-flex items-center justify-center w-8 h-8 rounded-md text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                  </button>
+                </div>
+              </div>
+
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">
+                Winter Fog Timing Adjustment
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Due to dense morning fog, school gates will open at 8:30 AM from Dec 22 until further notice. Bus routes will depart 30 minutes later.
+              </p>
+            </div>
+
+            <footer class="pt-gutter-sm border-t border-outline-variant/70 flex items-center gap-gutter-xs text-on-surface-variant">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">calendar_today</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">Dec 21, 2026</span>
+            </footer>
+          </article>
+
+          <!-- Card 2: Exam Schedule (Royal Blue #1E3A8A) -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="notice-card h-full rounded-card bg-surface text-on-surface p-gutter-lg shadow-[0_4px_12px_-2px_rgba(30,58,138,0.06),0_20px_44px_-12px_rgba(24,28,31,0.08)] border border-outline-variant/60 flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-md" class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-md">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">assignment</span>
+                  Exam Schedule
+                </span>
+                <div class="flex items-center gap-gutter-xs">
+                  <button type="button" data-action="Editing Mid-Term Exam Date Sheet" aria-label="Edit Mid-Term Exam Date Sheet" class="notice-action inline-flex items-center justify-center w-8 h-8 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                  </button>
+                  <button type="button" data-action="Removed notice" aria-label="Delete Mid-Term Exam Date Sheet" class="notice-delete inline-flex items-center justify-center w-8 h-8 rounded-md text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                  </button>
+                </div>
+              </div>
+
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">
+                Mid-Term Exam Date Sheet (Classes 1–10)
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Mid-term assessments begin January 12, 2027. Roll number slips will be issued to students with cleared December tuition.
+              </p>
+            </div>
+
+            <footer class="pt-gutter-sm border-t border-outline-variant/70 flex items-center gap-gutter-xs text-on-surface-variant">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">calendar_today</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">Jan 12 – Jan 22, 2027</span>
+            </footer>
+          </article>
+
+          <!-- Card 3: Holiday (Amber #F59E0B) -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="notice-card h-full rounded-card bg-surface text-on-surface p-gutter-lg shadow-[0_4px_12px_-2px_rgba(30,58,138,0.06),0_20px_44px_-12px_rgba(24,28,31,0.08)] border border-outline-variant/60 flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-md" class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-holiday-amber text-on-holiday-amber font-label text-label-md">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">beach_access</span>
+                  Holiday
+                </span>
+                <div class="flex items-center gap-gutter-xs">
+                  <button type="button" data-action="Editing Winter Vacation Break" aria-label="Edit Winter Vacation Break" class="notice-action inline-flex items-center justify-center w-8 h-8 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                  </button>
+                  <button type="button" data-action="Removed notice" aria-label="Delete Winter Vacation Break" class="notice-delete inline-flex items-center justify-center w-8 h-8 rounded-md text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                  </button>
+                </div>
+              </div>
+
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">
+                Winter Vacation Break
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Campus remains closed for winter break from Dec 25 through Jan 3. Front-office fee counter stays open 9:00 AM – 1:00 PM on weekdays.
+              </p>
+            </div>
+
+            <footer class="pt-gutter-sm border-t border-outline-variant/70 flex items-center gap-gutter-xs text-on-surface-variant">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">calendar_today</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">Dec 25, 2026 – Jan 03, 2027</span>
+            </footer>
+          </article>
+
+          <!-- Card 4: Annual Function / Event (Emerald #10B981) -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="notice-card h-full rounded-card bg-surface text-on-surface p-gutter-lg shadow-[0_4px_12px_-2px_rgba(30,58,138,0.06),0_20px_44px_-12px_rgba(24,28,31,0.08)] border border-outline-variant/60 flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-md" class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-paid-badge text-on-paid-badge font-label text-label-md">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">celebration</span>
+                  Annual Function / Event
+                </span>
+                <div class="flex items-center gap-gutter-xs">
+                  <button type="button" data-action="Editing Annual Prize Distribution" aria-label="Edit Annual Prize Distribution" class="notice-action inline-flex items-center justify-center w-8 h-8 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                  </button>
+                  <button type="button" data-action="Removed notice" aria-label="Delete Annual Prize Distribution" class="notice-delete inline-flex items-center justify-center w-8 h-8 rounded-md text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                  </button>
+                </div>
+              </div>
+
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">
+                Annual Prize Distribution &amp; Science Fair
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Parents are invited to the Main Auditorium at 10:00 AM for student science exhibits, awards, and cultural performances.
+              </p>
+            </div>
+
+            <footer class="pt-gutter-sm border-t border-outline-variant/70 flex items-center gap-gutter-xs text-on-surface-variant">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">calendar_today</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">Feb 14, 2027</span>
+            </footer>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var toggleBtn = document.getElementById('toggle-school-status');
+      var toggleLabel = document.getElementById('toggle-status-label');
+      var statusTitle = document.getElementById('status-title');
+      var statusPill = document.getElementById('status-pill');
+      var statusDesc = document.getElementById('status-desc');
+      var statusIconBox = document.getElementById('status-icon-box');
+      var statusIcon = document.getElementById('status-icon');
+      var toast = document.getElementById('notice-toast');
+      var toastText = document.getElementById('notice-toast-text');
+      var addNoticeBtn = document.getElementById('add-notice-btn');
+
+      var isOpen = true;
+
+      function showToast(msg) {
+        toastText.textContent = msg;
+        toast.hidden = false;
+      }
+
+      toggleBtn.addEventListener('click', function () {
+        isOpen = !isOpen;
+        if (isOpen) {
+          statusTitle.textContent = 'School Status: OPEN';
+          statusPill.textContent = 'Regular Classes';
+          statusPill.className = 'px-3 py-0.5 rounded-full bg-paid-badge text-on-paid-badge font-label text-label-md';
+          statusDesc.textContent = 'Monday, December 21, 2026 · Normal morning schedule (8:00 AM – 1:45 PM)';
+          statusIconBox.className = 'w-12 h-12 rounded-lg bg-paid-badge text-on-paid-badge flex items-center justify-center shrink-0';
+          statusIcon.textContent = 'verified';
+          toggleLabel.textContent = 'Switch to CLOSED / Holiday';
+        } else {
+          statusTitle.textContent = 'School Status: CLOSED / Holiday';
+          statusPill.textContent = 'Campus Closed';
+          statusPill.className = 'px-3 py-0.5 rounded-full bg-due-badge text-on-due-badge font-label text-label-md';
+          statusDesc.textContent = 'Monday, December 21, 2026 · All regular classes and bus routes suspended';
+          statusIconBox.className = 'w-12 h-12 rounded-lg bg-due-badge text-on-due-badge flex items-center justify-center shrink-0';
+          statusIcon.textContent = 'event_busy';
+          toggleLabel.textContent = 'Switch to OPEN';
+        }
+      });
+
+      document.querySelectorAll('.notice-action').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          showToast(btn.getAttribute('data-action') + '.');
+        });
+      });
+
+      document.querySelectorAll('.notice-delete').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var card = btn.closest('.notice-card');
+          if (card) card.hidden = true;
+          showToast('Notice removed from board.');
+        });
+      });
+
+      addNoticeBtn.addEventListener('click', function () {
+        showToast('New Notice / Event composer ready.');
+      });
+    })();
+  </script>
+
+
+</body></html>

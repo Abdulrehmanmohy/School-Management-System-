@@ -1,0 +1,749 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Attendance — Class 5 - Section A</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="5bb19e05a7ba7f19===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-royal-blue': '#1E3A8A',
+        'soft-canvas': '#F4F7FB',
+        'primary': '#1E3A8A',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#05297A',
+        'primary-container': '#DCE1FF',
+        'on-primary-container': '#00164E',
+        'primary-tint': '#EFF0FF',
+        'secondary': '#3D4565',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DCE1FF',
+        'on-secondary-container': '#111A37',
+        'background': '#F4F7FB',
+        'on-background': '#181C1F',
+        'surface': '#FFFFFF',
+        'on-surface': '#181C1F',
+        'surface-container-low': '#F4F7FB',
+        'surface-container': '#EEF1F5',
+        'surface-container-high': '#E0E3E7',
+        'on-surface-variant': '#43474B',
+        'outline': '#74777B',
+        'outline-variant': '#E0E3E7',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'paid-badge': '#10B981',
+        'on-paid-badge': '#022C22',
+        'due-badge': '#EF4444',
+        'on-due-badge': '#3C0909',
+        'holiday-amber': '#F59E0B',
+        'on-holiday-amber': '#451A03',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'card': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <!-- Mobile-First PWA Container (390px) -->
+  <div class="w-full max-w-[390px] mx-auto min-h-screen flex flex-col bg-background">
+
+    <!-- Top Header (Deep Royal Blue #1E3A8A) -->
+    <header class="sticky top-0 z-20 bg-deep-royal-blue text-on-primary px-gutter-md py-gutter-md shadow-sm">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <a href="../login/LoginScreen.html" aria-label="Back to portal" class="w-10 h-10 rounded-md bg-surface/10 border border-on-primary/20 flex items-center justify-center text-on-primary hover:bg-surface/20 transition-colors duration-state-change ease-state-change shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </a>
+          <div class="flex flex-col min-w-0">
+            <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-primary truncate">
+              Class 5 - Section A
+            </h1>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-primary/85 tabular-nums">
+              21 Dec 2026
+            </span>
+          </div>
+        </div>
+
+        <span data-design-text-token="label-md" class="inline-flex items-center px-2.5 py-1 rounded-full bg-surface/15 border border-on-primary/25 font-label text-label-md text-on-primary whitespace-nowrap shrink-0">
+          Teacher View
+        </span>
+      </div>
+    </header>
+
+    <!-- Quick Summary Strip -->
+    <section aria-label="Attendance summary" class="px-gutter-md pt-gutter-md pb-gutter-xs flex flex-col gap-gutter-sm">
+      <div class="flex items-center gap-gutter-xs flex-wrap">
+        <span id="count-total" data-design-text-token="label-md" class="inline-flex items-center px-2.5 py-1 rounded-full bg-surface text-on-surface border border-outline-variant font-label text-label-md tabular-nums whitespace-nowrap">
+          Total: 32
+        </span>
+        <span id="count-present" data-design-text-token="label-md" class="inline-flex items-center px-2.5 py-1 rounded-full bg-success-container text-on-success-container border border-paid-badge/30 font-label text-label-md tabular-nums whitespace-nowrap">
+          Present: 26
+        </span>
+        <span id="count-absent" data-design-text-token="label-md" class="inline-flex items-center px-2.5 py-1 rounded-full bg-error-container text-on-error-container border border-due-badge/30 font-label text-label-md tabular-nums whitespace-nowrap">
+          Absent: 4
+        </span>
+        <span id="count-leave" data-design-text-token="label-md" class="inline-flex items-center px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container border border-holiday-amber/40 font-label text-label-md tabular-nums whitespace-nowrap">
+          Leave: 2
+        </span>
+      </div>
+
+      <div class="flex items-center justify-between gap-gutter-xs">
+        <button id="toggle-leave-form-btn" type="button" aria-expanded="true" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-warning-container text-on-warning-container border border-holiday-amber/40 font-label text-label-md hover:opacity-90 transition-opacity duration-state-change ease-state-change whitespace-nowrap shrink-0">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">event_busy</span>
+          <span data-design-text-token="label-md">Student Leave Form</span>
+        </button>
+        <button id="mark-all-present-btn" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-primary-tint text-on-primary-container border border-primary-container font-label text-label-md hover:bg-primary-container transition-colors duration-state-change ease-state-change whitespace-nowrap shrink-0">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">done_all</span>
+          <span data-design-text-token="label-md">Mark All Present</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Student Leave Form Card -->
+    <section id="student-leave-form-section" aria-label="Student leave form" class="px-gutter-md pt-gutter-xs">
+      <form id="student-leave-form" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-card bg-surface text-on-surface p-gutter-md shadow-[0_4px_12px_-2px_rgba(30,58,138,0.06),0_20px_44px_-12px_rgba(24,28,31,0.08)] border border-outline-variant/60 flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[18px] text-warning" aria-hidden="true">assignment_late</span>
+            <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">
+              Student Leave Form
+            </h2>
+          </div>
+          <button id="close-leave-form-btn" type="button" aria-label="Hide student leave form" class="w-8 h-8 rounded-md bg-surface-container text-on-surface-variant flex items-center justify-center hover:bg-surface-container-high transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="col-span-2 flex flex-col gap-gutter-xs">
+            <label for="leave-student-select" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">
+              Student Name
+            </label>
+            <select id="leave-student-select" class="w-full rounded-md bg-surface border border-outline-variant px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+              <option value="01">01 — Hamza Tariq</option>
+              <option value="02">02 — Zainab Fatima</option>
+              <option value="03">03 — Bilal Ahmed</option>
+              <option value="04">04 — Ayesha Siddiqui</option>
+              <option value="05">05 — Usman Ali</option>
+              <option value="06" selected>06 — Hira Nawaz</option>
+              <option value="07">07 — Saadullah Khan</option>
+              <option value="08">08 — Mariam Raza</option>
+              <option value="09">09 — Daniyal Hussain</option>
+              <option value="10">10 — Fatima Noor</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="leave-type-select" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">
+              Leave Type
+            </label>
+            <select id="leave-type-select" class="w-full rounded-md bg-surface border border-outline-variant px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+              <option value="Sick Leave">Sick Leave</option>
+              <option value="Family / Urgent">Family / Urgent</option>
+              <option value="Half Day">Half Day</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="leave-duration-input" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">
+              Duration
+            </label>
+            <input id="leave-duration-input" type="text" value="1 Day (21 Dec)" class="w-full rounded-md bg-surface border border-outline-variant px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+
+          <div class="col-span-2 flex flex-col gap-gutter-xs">
+            <label for="leave-reason-input" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">
+              Parent Note / Reason
+            </label>
+            <input id="leave-reason-input" type="text" placeholder="e.g. Fever — parent called office" value="Fever — parent called office" class="w-full rounded-md bg-surface border border-outline-variant px-3 py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+        </div>
+
+        <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-md bg-holiday-amber text-on-holiday-amber font-label text-label-lg shadow-sm hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="label-lg">Save &amp; Mark Leave (L)</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- Sync Toast Feedback (Hidden by default) -->
+    <div id="sync-toast" hidden role="status" aria-live="polite" class="mx-gutter-md mt-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-success-container text-on-success-container border border-paid-badge/30 flex items-center gap-gutter-sm">
+      <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">cloud_done</span>
+      <span id="sync-toast-text" data-design-text-token="body-sm" class="font-body text-body-sm">
+        Attendance synced to Reception &amp; Admin Dashboard.
+      </span>
+    </div>
+
+    <!-- Student Attendance List -->
+    <main class="flex-1 px-gutter-md py-gutter-md pb-gutter-xl flex flex-col gap-gutter-sm">
+      <ul id="attendance-list" class="flex flex-col gap-gutter-sm">
+
+        <!-- Roll 01 - Present -->
+        <li data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-student-row data-status="P" data-student-name="Hamza Tariq" class="rounded-card bg-surface text-on-surface p-gutter-md shadow-[0_4px_12px_-2px_rgba(30,58,138,0.06),0_20px_44px_-12px_rgba(24,28,31,0.08)] border border-outline-variant/60 flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-primary-container bg-primary-tint px-2 py-1 rounded-sm tabular-nums shrink-0">
+              01
+            </span>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface truncate">
+                Hamza Tariq
+              </span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">
+                S/O Tariq Mahmood
+              </span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-xs shrink-0">
+            <button type="button" data-whatsapp-btn hidden aria-label="Send WhatsApp absent alert for Hamza Tariq" title="Send WhatsApp Absent Alert" class="w-10 h-10 rounded-md bg-paid-badge text-on-paid-badge flex items-center justify-center hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12.03 2C6.5 2 2 6.5 2 12.03c0 1.77.46 3.5 1.34 5.02L2 22l5.09-1.33a9.98 9.98 0 0 0 4.94 1.31h.01c5.52 0 10.02-4.5 10.02-10.02C22.06 6.5 17.56 2 12.03 2zm5.83 14.2c-.25.7-1.44 1.34-1.99 1.42-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.12.66-.07.18-.2.76-.88.96-1.18.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.07.12.07.72-.18 1.42z"></path>
+              </svg>
+            </button>
+            <button type="button" data-toggle-p aria-pressed="true" class="w-10 h-10 rounded-md bg-paid-badge text-on-paid-badge font-label text-label-lg flex items-center justify-center shadow-sm transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">P</span>
+            </button>
+            <button type="button" data-toggle-a aria-pressed="false" class="w-10 h-10 rounded-md bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-lg flex items-center justify-center transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">A</span>
+            </button>
+            <button type="button" data-toggle-l aria-pressed="false" class="w-10 h-10 rounded-md bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-lg flex items-center justify-center transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">L</span>
+            </button>
+          </div>
+        </li>
+
+        <!-- Roll 02 - Absent -->
+        <li data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-student-row data-status="A" data-student-name="Zainab Fatima" class="rounded-card bg-surface text-on-surface p-gutter-md shadow-[0_4px_12px_-2px_rgba(30,58,138,0.06),0_20px_44px_-12px_rgba(24,28,31,0.08)] border border-outline-variant/60 flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-primary-container bg-primary-tint px-2 py-1 rounded-sm tabular-nums shrink-0">
+              02
+            </span>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface truncate">
+                Zainab Fatima
+              </span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">
+                D/O Kamran Qureshi
+              </span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-xs shrink-0">
+            <button type="button" data-whatsapp-btn aria-label="Send WhatsApp absent alert for Zainab Fatima" title="Send WhatsApp Absent Alert" class="w-10 h-10 rounded-md bg-paid-badge text-on-paid-badge flex items-center justify-center hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12.03 2C6.5 2 2 6.5 2 12.03c0 1.77.46 3.5 1.34 5.02L2 22l5.09-1.33a9.98 9.98 0 0 0 4.94 1.31h.01c5.52 0 10.02-4.5 10.02-10.02C22.06 6.5 17.56 2 12.03 2zm5.83 14.2c-.25.7-1.44 1.34-1.99 1.42-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.12.66-.07.18-.2.76-.88.96-1.18.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.07.12.07.72-.18 1.42z"></path>
+              </svg>
+            </button>
+            <button type="button" data-toggle-p aria-pressed="false" class="w-10 h-10 rounded-md bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-lg flex items-center justify-center transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">P</span>
+            </button>
+            <button type="button" data-toggle-a aria-pressed="true" class="w-10 h-10 rounded-md bg-due-badge text-on-due-badge font-label text-label-lg flex items-center justify-center shadow-sm transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">A</span>
+            </button>
+            <button type="button" data-toggle-l aria-pressed="false" class="w-10 h-10 rounded-md bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-lg flex items-center justify-center transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">L</span>
+            </button>
+          </div>
+        </li>
+
+        <!-- Roll 03 - Present -->
+        <li data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-student-row data-status="P" data-student-name="Bilal Ahmed" class="rounded-card bg-surface text-on-surface p-gutter-md shadow-[0_4px_12px_-2px_rgba(30,58,138,0.06),0_20px_44px_-12px_rgba(24,28,31,0.08)] border border-outline-variant/60 flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-primary-container bg-primary-tint px-2 py-1 rounded-sm tabular-nums shrink-0">
+              03
+            </span>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface truncate">
+                Bilal Ahmed
+              </span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">
+                S/O Sohail Ahmed
+              </span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-xs shrink-0">
+            <button type="button" data-whatsapp-btn hidden aria-label="Send WhatsApp absent alert for Bilal Ahmed" title="Send WhatsApp Absent Alert" class="w-10 h-10 rounded-md bg-paid-badge text-on-paid-badge flex items-center justify-center hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12.03 2C6.5 2 2 6.5 2 12.03c0 1.77.46 3.5 1.34 5.02L2 22l5.09-1.33a9.98 9.98 0 0 0 4.94 1.31h.01c5.52 0 10.02-4.5 10.02-10.02C22.06 6.5 17.56 2 12.03 2zm5.83 14.2c-.25.7-1.44 1.34-1.99 1.42-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.12.66-.07.18-.2.76-.88.96-1.18.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.07.12.07.72-.18 1.42z"></path>
+              </svg>
+            </button>
+            <button type="button" data-toggle-p aria-pressed="true" class="w-10 h-10 rounded-md bg-paid-badge text-on-paid-badge font-label text-label-lg flex items-center justify-center shadow-sm transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">P</span>
+            </button>
+            <button type="button" data-toggle-a aria-pressed="false" class="w-10 h-10 rounded-md bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-lg flex items-center justify-center transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">A</span>
+            </button>
+            <button type="button" data-toggle-l aria-pressed="false" class="w-10 h-10 rounded-md bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-lg flex items-center justify-center transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">L</span>
+            </button>
+          </div>
+        </li>
+
+        <!-- Roll 04 - Present -->
+        <li data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-student-row data-status="P" data-student-name="Ayesha Siddiqui" class="rounded-card bg-surface text-on-surface p-gutter-md shadow-[0_4px_12px_-2px_rgba(30,58,138,0.06),0_20px_44px_-12px_rgba(24,28,31,0.08)] border border-outline-variant/60 flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-primary-container bg-primary-tint px-2 py-1 rounded-sm tabular-nums shrink-0">
+              04
+            </span>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface truncate">
+                Ayesha Siddiqui
+              </span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">
+                D/O Naveed Siddiqui
+              </span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-xs shrink-0">
+            <button type="button" data-whatsapp-btn hidden aria-label="Send WhatsApp absent alert for Ayesha Siddiqui" title="Send WhatsApp Absent Alert" class="w-10 h-10 rounded-md bg-paid-badge text-on-paid-badge flex items-center justify-center hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12.03 2C6.5 2 2 6.5 2 12.03c0 1.77.46 3.5 1.34 5.02L2 22l5.09-1.33a9.98 9.98 0 0 0 4.94 1.31h.01c5.52 0 10.02-4.5 10.02-10.02C22.06 6.5 17.56 2 12.03 2zm5.83 14.2c-.25.7-1.44 1.34-1.99 1.42-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.12.66-.07.18-.2.76-.88.96-1.18.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.07.12.07.72-.18 1.42z"></path>
+              </svg>
+            </button>
+            <button type="button" data-toggle-p aria-pressed="true" class="w-10 h-10 rounded-md bg-paid-badge text-on-paid-badge font-label text-label-lg flex items-center justify-center shadow-sm transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">P</span>
+            </button>
+            <button type="button" data-toggle-a aria-pressed="false" class="w-10 h-10 rounded-md bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-lg flex items-center justify-center transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">A</span>
+            </button>
+            <button type="button" data-toggle-l aria-pressed="false" class="w-10 h-10 rounded-md bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-lg flex items-center justify-center transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">L</span>
+            </button>
+          </div>
+        </li>
+
+        <!-- Roll 05 - Absent -->
+        <li data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-student-row data-status="A" data-student-name="Usman Ali" class="rounded-card bg-surface text-on-surface p-gutter-md shadow-[0_4px_12px_-2px_rgba(30,58,138,0.06),0_20px_44px_-12px_rgba(24,28,31,0.08)] border border-outline-variant/60 flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-primary-container bg-primary-tint px-2 py-1 rounded-sm tabular-nums shrink-0">
+              05
+            </span>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface truncate">
+                Usman Ali
+              </span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">
+                S/O Farooq Ali
+              </span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-xs shrink-0">
+            <button type="button" data-whatsapp-btn aria-label="Send WhatsApp absent alert for Usman Ali" title="Send WhatsApp Absent Alert" class="w-10 h-10 rounded-md bg-paid-badge text-on-paid-badge flex items-center justify-center hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12.03 2C6.5 2 2 6.5 2 12.03c0 1.77.46 3.5 1.34 5.02L2 22l5.09-1.33a9.98 9.98 0 0 0 4.94 1.31h.01c5.52 0 10.02-4.5 10.02-10.02C22.06 6.5 17.56 2 12.03 2zm5.83 14.2c-.25.7-1.44 1.34-1.99 1.42-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.12.66-.07.18-.2.76-.88.96-1.18.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.07.12.07.72-.18 1.42z"></path>
+              </svg>
+            </button>
+            <button type="button" data-toggle-p aria-pressed="false" class="w-10 h-10 rounded-md bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-lg flex items-center justify-center transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">P</span>
+            </button>
+            <button type="button" data-toggle-a aria-pressed="true" class="w-10 h-10 rounded-md bg-due-badge text-on-due-badge font-label text-label-lg flex items-center justify-center shadow-sm transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">A</span>
+            </button>
+            <button type="button" data-toggle-l aria-pressed="false" class="w-10 h-10 rounded-md bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-lg flex items-center justify-center transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">L</span>
+            </button>
+          </div>
+        </li>
+
+        <!-- Roll 06 - Leave -->
+        <li data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-student-row data-roll="06" data-status="L" data-student-name="Hira Nawaz" class="rounded-card bg-surface text-on-surface p-gutter-md shadow-[0_4px_12px_-2px_rgba(30,58,138,0.06),0_20px_44px_-12px_rgba(24,28,31,0.08)] border border-outline-variant/60 flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-primary-container bg-primary-tint px-2 py-1 rounded-sm tabular-nums shrink-0">
+              06
+            </span>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface truncate">
+                Hira Nawaz
+              </span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">
+                D/O Khalid Nawaz
+              </span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-xs shrink-0">
+            <button type="button" data-whatsapp-btn hidden aria-label="Send WhatsApp absent alert for Hira Nawaz" title="Send WhatsApp Absent Alert" class="w-10 h-10 rounded-md bg-paid-badge text-on-paid-badge flex items-center justify-center hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12.03 2C6.5 2 2 6.5 2 12.03c0 1.77.46 3.5 1.34 5.02L2 22l5.09-1.33a9.98 9.98 0 0 0 4.94 1.31h.01c5.52 0 10.02-4.5 10.02-10.02C22.06 6.5 17.56 2 12.03 2zm5.83 14.2c-.25.7-1.44 1.34-1.99 1.42-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.12.66-.07.18-.2.76-.88.96-1.18.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.07.12.07.72-.18 1.42z"></path>
+              </svg>
+            </button>
+            <button type="button" data-toggle-p aria-pressed="false" class="w-10 h-10 rounded-md bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-lg flex items-center justify-center transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">P</span>
+            </button>
+            <button type="button" data-toggle-a aria-pressed="false" class="w-10 h-10 rounded-md bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-lg flex items-center justify-center transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">A</span>
+            </button>
+            <button type="button" data-toggle-l aria-pressed="true" class="w-10 h-10 rounded-md bg-holiday-amber text-on-holiday-amber font-label text-label-lg flex items-center justify-center shadow-sm transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">L</span>
+            </button>
+          </div>
+        </li>
+
+        <!-- Roll 07 - Absent -->
+        <li data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-student-row data-status="A" data-student-name="Saadullah Khan" class="rounded-card bg-surface text-on-surface p-gutter-md shadow-[0_4px_12px_-2px_rgba(30,58,138,0.06),0_20px_44px_-12px_rgba(24,28,31,0.08)] border border-outline-variant/60 flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-primary-container bg-primary-tint px-2 py-1 rounded-sm tabular-nums shrink-0">
+              07
+            </span>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface truncate">
+                Saadullah Khan
+              </span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">
+                S/O Tariq Khan
+              </span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-xs shrink-0">
+            <button type="button" data-whatsapp-btn aria-label="Send WhatsApp absent alert for Saadullah Khan" title="Send WhatsApp Absent Alert" class="w-10 h-10 rounded-md bg-paid-badge text-on-paid-badge flex items-center justify-center hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12.03 2C6.5 2 2 6.5 2 12.03c0 1.77.46 3.5 1.34 5.02L2 22l5.09-1.33a9.98 9.98 0 0 0 4.94 1.31h.01c5.52 0 10.02-4.5 10.02-10.02C22.06 6.5 17.56 2 12.03 2zm5.83 14.2c-.25.7-1.44 1.34-1.99 1.42-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.12.66-.07.18-.2.76-.88.96-1.18.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.07.12.07.72-.18 1.42z"></path>
+              </svg>
+            </button>
+            <button type="button" data-toggle-p aria-pressed="false" class="w-10 h-10 rounded-md bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-lg flex items-center justify-center transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">P</span>
+            </button>
+            <button type="button" data-toggle-a aria-pressed="true" class="w-10 h-10 rounded-md bg-due-badge text-on-due-badge font-label text-label-lg flex items-center justify-center shadow-sm transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">A</span>
+            </button>
+            <button type="button" data-toggle-l aria-pressed="false" class="w-10 h-10 rounded-md bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-lg flex items-center justify-center transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">L</span>
+            </button>
+          </div>
+        </li>
+
+        <!-- Roll 08 - Present -->
+        <li data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-student-row data-status="P" data-student-name="Mariam Raza" class="rounded-card bg-surface text-on-surface p-gutter-md shadow-[0_4px_12px_-2px_rgba(30,58,138,0.06),0_20px_44px_-12px_rgba(24,28,31,0.08)] border border-outline-variant/60 flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-primary-container bg-primary-tint px-2 py-1 rounded-sm tabular-nums shrink-0">
+              08
+            </span>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface truncate">
+                Mariam Raza
+              </span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">
+                D/O Hasan Raza
+              </span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-xs shrink-0">
+            <button type="button" data-whatsapp-btn hidden aria-label="Send WhatsApp absent alert for Mariam Raza" title="Send WhatsApp Absent Alert" class="w-10 h-10 rounded-md bg-paid-badge text-on-paid-badge flex items-center justify-center hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12.03 2C6.5 2 2 6.5 2 12.03c0 1.77.46 3.5 1.34 5.02L2 22l5.09-1.33a9.98 9.98 0 0 0 4.94 1.31h.01c5.52 0 10.02-4.5 10.02-10.02C22.06 6.5 17.56 2 12.03 2zm5.83 14.2c-.25.7-1.44 1.34-1.99 1.42-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.12.66-.07.18-.2.76-.88.96-1.18.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.07.12.07.72-.18 1.42z"></path>
+              </svg>
+            </button>
+            <button type="button" data-toggle-p aria-pressed="true" class="w-10 h-10 rounded-md bg-paid-badge text-on-paid-badge font-label text-label-lg flex items-center justify-center shadow-sm transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">P</span>
+            </button>
+            <button type="button" data-toggle-a aria-pressed="false" class="w-10 h-10 rounded-md bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-lg flex items-center justify-center transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">A</span>
+            </button>
+            <button type="button" data-toggle-l aria-pressed="false" class="w-10 h-10 rounded-md bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-lg flex items-center justify-center transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">L</span>
+            </button>
+          </div>
+        </li>
+
+        <!-- Roll 09 - Absent -->
+        <li data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-student-row data-status="A" data-student-name="Daniyal Hussain" class="rounded-card bg-surface text-on-surface p-gutter-md shadow-[0_4px_12px_-2px_rgba(30,58,138,0.06),0_20px_44px_-12px_rgba(24,28,31,0.08)] border border-outline-variant/60 flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-primary-container bg-primary-tint px-2 py-1 rounded-sm tabular-nums shrink-0">
+              09
+            </span>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface truncate">
+                Daniyal Hussain
+              </span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">
+                S/O Altaf Hussain
+              </span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-xs shrink-0">
+            <button type="button" data-whatsapp-btn aria-label="Send WhatsApp absent alert for Daniyal Hussain" title="Send WhatsApp Absent Alert" class="w-10 h-10 rounded-md bg-paid-badge text-on-paid-badge flex items-center justify-center hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12.03 2C6.5 2 2 6.5 2 12.03c0 1.77.46 3.5 1.34 5.02L2 22l5.09-1.33a9.98 9.98 0 0 0 4.94 1.31h.01c5.52 0 10.02-4.5 10.02-10.02C22.06 6.5 17.56 2 12.03 2zm5.83 14.2c-.25.7-1.44 1.34-1.99 1.42-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.12.66-.07.18-.2.76-.88.96-1.18.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.07.12.07.72-.18 1.42z"></path>
+              </svg>
+            </button>
+            <button type="button" data-toggle-p aria-pressed="false" class="w-10 h-10 rounded-md bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-lg flex items-center justify-center transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">P</span>
+            </button>
+            <button type="button" data-toggle-a aria-pressed="true" class="w-10 h-10 rounded-md bg-due-badge text-on-due-badge font-label text-label-lg flex items-center justify-center shadow-sm transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">A</span>
+            </button>
+            <button type="button" data-toggle-l aria-pressed="false" class="w-10 h-10 rounded-md bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-lg flex items-center justify-center transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">L</span>
+            </button>
+          </div>
+        </li>
+
+        <!-- Roll 10 - Leave -->
+        <li data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-student-row data-roll="10" data-status="L" data-student-name="Fatima Noor" class="rounded-card bg-surface text-on-surface p-gutter-md shadow-[0_4px_12px_-2px_rgba(30,58,138,0.06),0_20px_44px_-12px_rgba(24,28,31,0.08)] border border-outline-variant/60 flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-primary-container bg-primary-tint px-2 py-1 rounded-sm tabular-nums shrink-0">
+              10
+            </span>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface truncate">
+                Fatima Noor
+              </span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">
+                D/O Waqar Noor
+              </span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-xs shrink-0">
+            <button type="button" data-whatsapp-btn hidden aria-label="Send WhatsApp absent alert for Fatima Noor" title="Send WhatsApp Absent Alert" class="w-10 h-10 rounded-md bg-paid-badge text-on-paid-badge flex items-center justify-center hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12.03 2C6.5 2 2 6.5 2 12.03c0 1.77.46 3.5 1.34 5.02L2 22l5.09-1.33a9.98 9.98 0 0 0 4.94 1.31h.01c5.52 0 10.02-4.5 10.02-10.02C22.06 6.5 17.56 2 12.03 2zm5.83 14.2c-.25.7-1.44 1.34-1.99 1.42-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.12.66-.07.18-.2.76-.88.96-1.18.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.07.12.07.72-.18 1.42z"></path>
+              </svg>
+            </button>
+            <button type="button" data-toggle-p aria-pressed="false" class="w-10 h-10 rounded-md bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-lg flex items-center justify-center transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">P</span>
+            </button>
+            <button type="button" data-toggle-a aria-pressed="false" class="w-10 h-10 rounded-md bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-lg flex items-center justify-center transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">A</span>
+            </button>
+            <button type="button" data-toggle-l aria-pressed="true" class="w-10 h-10 rounded-md bg-holiday-amber text-on-holiday-amber font-label text-label-lg flex items-center justify-center shadow-sm transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">L</span>
+            </button>
+          </div>
+        </li>
+
+      </ul>
+    </main>
+
+    <!-- Sticky Bottom Bar -->
+    <footer class="sticky bottom-0 z-20 bg-surface border-t border-outline-variant/80 px-gutter-md py-gutter-md shadow-[0_-4px_16px_-4px_rgba(24,28,31,0.08)]">
+      <!-- COMPONENT: button-primary -->
+      <button id="submit-attendance-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-md bg-primary text-on-primary font-label text-label-lg shadow-sm hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:scale-[0.99] transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">send</span>
+        <span data-design-text-token="label-lg">Submit Attendance</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const BASE_TOTAL = 32;
+      const BASE_HIDDEN_PRESENT = BASE_TOTAL - 10; // 22 other students present in section
+
+      const rows = Array.from(document.querySelectorAll('[data-student-row]'));
+      const presentEl = document.getElementById('count-present');
+      const absentEl = document.getElementById('count-absent');
+      const leaveEl = document.getElementById('count-leave');
+      const markAllBtn = document.getElementById('mark-all-present-btn');
+      const submitBtn = document.getElementById('submit-attendance-btn');
+      const syncToast = document.getElementById('sync-toast');
+      const syncToastText = document.getElementById('sync-toast-text');
+
+      const leaveFormSection = document.getElementById('student-leave-form-section');
+      const toggleLeaveFormBtn = document.getElementById('toggle-leave-form-btn');
+      const closeLeaveFormBtn = document.getElementById('close-leave-form-btn');
+      const leaveForm = document.getElementById('student-leave-form');
+      const leaveStudentSelect = document.getElementById('leave-student-select');
+      const leaveTypeSelect = document.getElementById('leave-type-select');
+
+      const ACTIVE_P = ['bg-paid-badge', 'text-on-paid-badge', 'shadow-sm'];
+      const ACTIVE_A = ['bg-due-badge', 'text-on-due-badge', 'shadow-sm'];
+      const ACTIVE_L = ['bg-holiday-amber', 'text-on-holiday-amber', 'shadow-sm'];
+      const INACTIVE = ['bg-surface-container', 'text-on-surface-variant', 'border', 'border-outline-variant'];
+
+      function updateCounts() {
+        let visiblePresent = 0;
+        let visibleAbsent = 0;
+        let visibleLeave = 0;
+        rows.forEach((row) => {
+          if (row.dataset.status === 'P') visiblePresent++;
+          else if (row.dataset.status === 'A') visibleAbsent++;
+          else if (row.dataset.status === 'L') visibleLeave++;
+        });
+        presentEl.textContent = 'Present: ' + (BASE_HIDDEN_PRESENT + visiblePresent);
+        absentEl.textContent = 'Absent: ' + visibleAbsent;
+        leaveEl.textContent = 'Leave: ' + visibleLeave;
+      }
+
+      function setRowStatus(row, status) {
+        row.dataset.status = status;
+        const btnP = row.querySelector('[data-toggle-p]');
+        const btnA = row.querySelector('[data-toggle-a]');
+        const btnL = row.querySelector('[data-toggle-l]');
+        const waBtn = row.querySelector('[data-whatsapp-btn]');
+
+        [btnP, btnA, btnL].forEach((btn) => {
+          btn.setAttribute('aria-pressed', 'false');
+          btn.classList.remove(...ACTIVE_P, ...ACTIVE_A, ...ACTIVE_L);
+          btn.classList.add(...INACTIVE);
+        });
+
+        if (status === 'P') {
+          btnP.setAttribute('aria-pressed', 'true');
+          btnP.classList.remove(...INACTIVE);
+          btnP.classList.add(...ACTIVE_P);
+          waBtn.hidden = true;
+        } else if (status === 'A') {
+          btnA.setAttribute('aria-pressed', 'true');
+          btnA.classList.remove(...INACTIVE);
+          btnA.classList.add(...ACTIVE_A);
+          waBtn.hidden = false;
+        } else {
+          btnL.setAttribute('aria-pressed', 'true');
+          btnL.classList.remove(...INACTIVE);
+          btnL.classList.add(...ACTIVE_L);
+          waBtn.hidden = true;
+        }
+        updateCounts();
+      }
+
+      rows.forEach((row) => {
+        const btnP = row.querySelector('[data-toggle-p]');
+        const btnA = row.querySelector('[data-toggle-a]');
+        const btnL = row.querySelector('[data-toggle-l]');
+        const waBtn = row.querySelector('[data-whatsapp-btn]');
+
+        btnP.addEventListener('click', () => setRowStatus(row, 'P'));
+        btnA.addEventListener('click', () => setRowStatus(row, 'A'));
+        btnL.addEventListener('click', () => setRowStatus(row, 'L'));
+        waBtn.addEventListener('click', () => {
+          const name = row.dataset.studentName || 'Student';
+          syncToastText.textContent = 'WhatsApp absent alert queued for ' + name + "'s parents.";
+          syncToast.hidden = false;
+        });
+      });
+
+      toggleLeaveFormBtn.addEventListener('click', () => {
+        const isHidden = leaveFormSection.hidden;
+        leaveFormSection.hidden = !isHidden;
+        toggleLeaveFormBtn.setAttribute('aria-expanded', String(isHidden));
+      });
+
+      closeLeaveFormBtn.addEventListener('click', () => {
+        leaveFormSection.hidden = true;
+        toggleLeaveFormBtn.setAttribute('aria-expanded', 'false');
+      });
+
+      leaveForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const roll = leaveStudentSelect.value;
+        const leaveType = leaveTypeSelect.value;
+        const targetRow = rows.find((r) => {
+          const rollBadge = r.querySelector('[data-design-text-token="mono-sm"]');
+          return rollBadge && rollBadge.textContent.trim() === roll;
+        });
+        if (targetRow) {
+          setRowStatus(targetRow, 'L');
+          const name = targetRow.dataset.studentName || ('Roll ' + roll);
+          syncToastText.textContent = leaveType + ' logged for ' + name + ' (marked L).';
+          syncToast.hidden = false;
+        }
+      });
+
+      markAllBtn.addEventListener('click', () => {
+        rows.forEach((row) => setRowStatus(row, 'P'));
+        syncToastText.textContent = 'All 32 students marked Present.';
+        syncToast.hidden = false;
+      });
+
+      submitBtn.addEventListener('click', () => {
+        syncToastText.textContent = 'Class 5 - Section A attendance & leave records synced to Reception & Admin Dashboard.';
+        syncToast.hidden = false;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+  </script>
+
+
+</body></html>
